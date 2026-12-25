@@ -1,0 +1,36 @@
+
+=== Evaluation: requests.db | 17 queries | top-10 ===
+
+Markdown summary (paste into report):
+
+| Mode | Hit@1 | Hit@5 | MRR | Avg latency (ms) |
+|---|---|---|---|---|
+| Lexical | 41.2% | 58.8% | 0.506 | 0.4 |
+| Semantic | 70.6% | 94.1% | 0.814 | 4.0 |
+| Hybrid (1:1) | 58.8% | 94.1% | 0.688 | 4.2 |
+| Hybrid (sem×2) | 58.8% | 94.1% | 0.716 | 4.2 |
+| Hybrid (sem×3) | 58.8% | 94.1% | 0.740 | 4.2 |
+
+Per-query ranks:
+
+| Query | Lexical | Semantic | Hybrid (1:1) | Hybrid (sem×2) | Hybrid (sem×3) |
+|---|---|---|---|---|---|
+| send an HTTP request with a timeout | 7 | — | 4 | 4 | 4 |
+| top-level function that constructs and sends a request | — | 1 | 4 | 3 | 2 |
+| merge session settings with environment settings | 1 | 1 | 1 | 1 | 1 |
+| determine whether to bypass proxies for a host | 1 | 2 | 1 | 1 | 1 |
+| select a proxy for a URL | 1 | 1 | 1 | 1 | 1 |
+| build the digest authentication header | — | 1 | — | — | — |
+| dispatch response hooks | 8 | 2 | 4 | 3 | 2 |
+| load authentication credentials from netrc | 3 | 1 | 1 | 1 | 1 |
+| detect encoding from response headers | — | 3 | 5 | 4 | 3 |
+| prepare the URL query parameters and fragment | 3 | 1 | 1 | 1 | 1 |
+| parse links from response headers | 1 | 1 | 1 | 1 | 1 |
+| get a connection from the urllib3 pool | 6 | 2 | 4 | 2 | 2 |
+| decide if authorization header should be stripped on redirec | 1 | 1 | 1 | 1 | 1 |
+| raise an exception for error status codes | — | 1 | 2 | 2 | 2 |
+| iterate over response content in chunks | 2 | 1 | 1 | 1 | 1 |
+| decode response body as JSON | 1 | 1 | 1 | 1 | 1 |
+| extract cookies from a response into the jar | 1 | 1 | 1 | 1 | 1 |
+
+Saved JSON → eval/results_requests.json

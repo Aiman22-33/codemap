@@ -1,0 +1,19 @@
+[
+  {"query": "send an HTTP request with a timeout", "targets": ["Session.request"]},
+  {"query": "top-level function that constructs and sends a request", "targets": ["request"]},
+  {"query": "merge session settings with environment settings", "targets": ["Session.merge_environment_settings"]},
+  {"query": "determine whether to bypass proxies for a host", "targets": ["should_bypass_proxies"]},
+  {"query": "select a proxy for a URL", "targets": ["select_proxy"]},
+  {"query": "build the digest authentication header", "targets": ["HTTPDigestAuth.build_digest_header"]},
+  {"query": "dispatch response hooks", "targets": ["dispatch_hook"]},
+  {"query": "load authentication credentials from netrc", "targets": ["get_netrc_auth"]},
+  {"query": "detect encoding from response headers", "targets": ["get_encoding_from_headers"]},
+  {"query": "prepare the URL query parameters and fragment", "targets": ["PreparedRequest.prepare_url"]},
+  {"query": "parse links from response headers", "targets": ["Response.links"]},
+  {"query": "get a connection from the urllib3 pool", "targets": ["HTTPAdapter.get_connection"]},
+  {"query": "decide if authorization header should be stripped on redirect", "targets": ["SessionRedirectMixin.should_strip_auth"]},
+  {"query": "raise an exception for error status codes", "targets": ["Response.raise_for_status"]},
+  {"query": "iterate over response content in chunks", "targets": ["Response.iter_content"]},
+  {"query": "decode response body as JSON", "targets": ["Response.json"]},
+  {"query": "extract cookies from a response into the jar", "targets": ["extract_cookies_to_jar"]}
+]
