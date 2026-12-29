@@ -205,3 +205,145 @@ Status: Pending
 - External API latency and availability may vary.
 - Comprehensive revision-aware citations are pending.
 - Full retrieval and usability evaluations are pending.
+
+## 2026-12-29 — Phase 4: Saved Investigations and Feedback
+
+### Objective
+
+Implement persistent investigation notebooks and a feedback
+system to support repeatable source-code exploration.
+
+### Completed Implementation
+
+- Created SQLite investigation and feedback database.
+- Implemented investigation creation, retrieval, editing
+  and deletion.
+- Added unique investigation identifiers.
+- Implemented repository-specific investigation filtering.
+- Added persistent investigation history.
+- Implemented optional ratings and helpfulness assessments.
+- Added written feedback comments.
+- Implemented aggregated feedback statistics.
+- Added cascading feedback deletion.
+- Integrated Saved Investigations into the Streamlit UI.
+- Added JSON export and JSON preview functionality.
+- Improved investigation selection using unique short IDs.
+- Updated README documentation.
+
+### Files Created
+
+- codemap/investigation_db.py
+- codemap/investigation_manager.py
+- codemap/feedback_manager.py
+- codemap/investigation_ui.py
+- tests/test_investigation_manager.py
+- tests/test_feedback_manager.py
+
+### Files Modified
+
+- app.py
+- README.md
+- PROGRESS.md
+
+### Live Functional Validation
+
+The Requests repository was used to validate the
+investigation workflow.
+
+- Search query: How does the library send HTTP requests?
+- Search mode: Hybrid
+- Selected symbol: Session.request
+- Source reference: src/requests/sessions.py:557-653
+
+Successfully verified:
+
+- Investigation creation and retrieval.
+- Editing investigation titles and notes.
+- Feedback submission.
+- Rating and helpfulness calculations.
+- JSON generation and direct Colab download.
+- Investigation deletion.
+- Preservation of unrelated investigation records.
+- Database persistence across manager instances.
+
+### Feedback Validation Results
+
+| Metric | Result |
+|---|---:|
+| Feedback records | 2 |
+| Numerical ratings | 1 |
+| Average rating | 5.0/5 |
+| Helpful responses | 2 |
+| Helpfulness rate | 100% |
+
+These results are functional test data, not an
+independent user satisfaction evaluation.
+
+### Automated Testing
+
+| Test category | Passed |
+|---|---:|
+| Existing regression tests | 69 |
+| Investigation manager tests | 20 |
+| Feedback manager tests | 25 |
+| Total | 114 |
+
+Final regression test:
+
+- Passed: 114
+- Failed: 0
+- Execution time: 7.82 seconds
+- Test pass rate: 100%
+
+### Technical Decisions
+
+- SQLite provides lightweight local persistent storage.
+- UUID identifiers distinguish investigations with
+  duplicate titles.
+- Foreign key constraints support cascading deletion.
+- Optional ratings are excluded from average rating
+  calculations when unanswered.
+- Unanswered helpfulness assessments are excluded
+  from helpfulness percentage calculations.
+- Temporary databases isolate automated tests from
+  actual saved investigations.
+- JSON preview provides an alternative to browser
+  downloads.
+
+### Known Limitations
+
+- Streamlit downloads initially failed in Google Colab.
+- Direct Colab JSON export was successfully verified.
+- JSON preview was implemented as a fallback.
+- Browser download reliability requires further validation.
+- Saved investigations do not capture complete search
+  result snapshots.
+- Source references are not yet revision-aware.
+- Local database files may be lost after a Colab
+  runtime reset.
+- Automated tests do not represent full code coverage.
+
+### Phase 4 Status
+
+- Implementation: Complete
+- Backend automated testing: Complete
+- Core live functional testing: Complete
+- Documentation: Complete
+- Browser download reliability: Further validation required
+- Final security review: Passed (9 files scanned, 0 sensitive findings, 0 blocked files)
+- Git commit and push: Pending
+
+### Next Phase
+
+Phase 5 — Incremental Indexing and Robustness
+
+Planned work:
+
+- File content hashing.
+- Detection of added, modified and deleted files.
+- Incremental index updates.
+- Stale symbol and embedding removal.
+- Repository revision tracking.
+- Source reference freshness validation.
+- Indexing performance measurements.
+- Robustness and failure recovery testing.

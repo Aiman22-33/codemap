@@ -375,3 +375,99 @@ when authorized to do so.
 - Architecture-level question answering.
 - User usability evaluation.
 - Final project report and demonstration.
+
+## Saved Investigations and Feedback
+
+CodeMap supports persistent investigation notebooks,
+allowing developers to save and revisit code exploration
+sessions across multiple repositories.
+
+### Investigation Features
+
+- Save investigations with a unique identifier.
+- Store repository information, search queries and search modes.
+- Record selected symbols and source references.
+- Add and edit investigation titles and notes.
+- Browse investigation history.
+- Filter investigations by repository.
+- Delete investigations with confirmation.
+- Export investigations and feedback as JSON.
+
+### Feedback Features
+
+- Optional numerical ratings from 1 to 5.
+- Helpful or not helpful assessments.
+- Written feedback comments.
+- Average rating calculations.
+- Helpfulness percentage calculations.
+- Feedback history for individual investigations.
+- Automatic feedback removal when an investigation is deleted.
+
+### How to Use
+
+1. Open the CodeMap Streamlit application.
+2. Select an indexed repository.
+3. Enter a search query and select a symbol.
+4. Open the Saved Investigations tab.
+5. Enter an investigation title and notes.
+6. Save the investigation.
+7. Select a saved investigation from the history.
+8. Edit notes, submit feedback or export the investigation.
+
+### JSON Export
+
+Investigations can be exported using the Download
+Investigation (JSON) button.
+
+The exported JSON contains:
+
+- Investigation metadata.
+- Repository information.
+- Search query and search mode.
+- Selected symbol.
+- Source references.
+- Investigation notes and timestamps.
+- Feedback records.
+- Aggregated feedback statistics.
+
+A Preview or Copy JSON option is available as an
+alternative if browser downloads fail.
+
+### Persistent Storage
+
+Investigation and feedback records are stored locally
+in a SQLite database:
+
+    .codemap_workspace/investigations.db
+
+Foreign key constraints maintain referential integrity.
+Deleting an investigation also deletes its associated
+feedback records.
+
+### Phase 4 Testing
+
+| Test category | Tests passed |
+|---|---:|
+| Previous automated tests | 69 |
+| Investigation manager | 20 |
+| Feedback manager | 25 |
+| Total | 114 |
+
+All 114 automated tests passed in 7.82 seconds
+during the final backend regression test.
+
+### Known Limitations
+
+- Browser downloads may be affected by Google Colab
+  proxy behavior. JSON preview and direct Colab export
+  provide alternatives.
+- Saved investigations capture selected search context
+  rather than a complete snapshot of all search results.
+- Source references may become outdated after repository
+  modifications or re-indexing.
+- Investigation history currently requires an active
+  indexed repository in the application.
+- Local database persistence does not guarantee survival
+  after a Google Colab runtime reset.
+- Automated backend tests do not establish complete
+  browser compatibility or full code coverage.

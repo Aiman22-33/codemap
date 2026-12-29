@@ -7,6 +7,7 @@ from codemap.db import connect
 from codemap.repository_manager import RepositoryManager
 from codemap.search import search
 from codemap.explanation import explain_symbol
+from codemap.investigation_ui import render_investigations
 from codemap.visualization import build_dependency_graph
 from codemap.navigation import find_symbol, get_usages, get_impact, get_callees
 
@@ -322,12 +323,13 @@ symbol = st.text_input(
     key=f"symbol_{selected_id}"
 )
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "Inspect Symbol",
     "Find Usages",
     "Impact Analysis",
     "Find Callees",
-    "Explain Symbol"
+    "Explain Symbol",
+    "Saved Investigations"
 ])
 
 
@@ -1104,3 +1106,23 @@ with tab5:
             "indexed source evidence and does not "
             "require an external AI service."
         )
+
+
+# ==========================================
+# Saved Investigations
+# ==========================================
+
+with tab6:
+
+    render_investigations(
+        repository_id=selected_id,
+        repository_name=selected_repo["name"],
+        query=query,
+        search_mode=mode,
+        symbol=symbol,
+        db_path=db_path,
+        workspace_path=(
+            Path(__file__).resolve().parent
+            / ".codemap_workspace"
+        )
+    )
