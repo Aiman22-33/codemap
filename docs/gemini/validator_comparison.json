@@ -1,0 +1,25 @@
+{
+    "total_explanations": 15,
+    "original_validator": {
+        "total_citations": 185,
+        "exact_matches": 95,
+        "supported_ranges": 63,
+        "unsupported_citations": 27,
+        "citation_validity_pct": 85.41,
+        "explanations_passed": 5,
+        "explanation_pass_rate_pct": 33.33
+    },
+    "improved_validator": {
+        "total_citations": 209,
+        "exact_matches": 145,
+        "supported_ranges": 64,
+        "unsupported_citations": 0,
+        "citation_validity_pct": 100.0,
+        "explanations_passed": 15,
+        "explanation_pass_rate_pct": 100.0
+    },
+    "additional_api_calls": 0,
+    "evaluation_type": "Retrospective citation revalidation",
+    "factual_accuracy_established": false,
+    "independent_human_review": false
+}

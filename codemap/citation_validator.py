@@ -36,13 +36,14 @@ def extract_citations(text):
 
     for match in CITATION_PATTERN.finditer(text):
 
-        reference = match.group(1)
-        path, lines = reference.rsplit(":", 1)
-
-        for line in lines.split(","):
-            citations.append(
-                f"{path.strip()}:{line.strip()}"
-            )
+        path = None
+        for part in match.group(1).split(","):
+            token = part.strip()
+            full = re.fullmatch(r"(.+?\.py)\s*:\s*(.*)", token)
+            if full:
+                path, token = full.groups()
+            # Preserve malformed components so validation rejects the group.
+            citations.append(f"{path}:{token}" if path else token)
 
     return list(dict.fromkeys(citations))
 

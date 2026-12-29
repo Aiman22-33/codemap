@@ -1,0 +1,23 @@
+{
+  "planned": 15,
+  "successful": 15,
+  "screened": 15,
+  "status_counts": {
+    "success": 15
+  },
+  "success_pct_of_plan": 100.0,
+  "citation_checks_passed": 5,
+  "unique_citations_summed_per_response": 185,
+  "unsupported": 27,
+  "exact_pct": 51.351351351351354,
+  "validity_pct": 85.4054054054054,
+  "five_nonempty_headings": 15,
+  "mean_success_seconds": 2.9616666666666664,
+  "successes_with_retries": 0,
+  "factual_accuracy": "unassessed",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 23764,
+  "output_tokens": 9358,
+  "total_tokens": 33122,
+  "responses_missing_usage": 0
+}

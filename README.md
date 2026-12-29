@@ -1,8 +1,17 @@
 # CodeMap — Semantic Source-Code Navigator
 
-CodeMap is a local-first code navigation tool for Python repositories. It indexes a codebase with an AST-based symbol extractor, stores symbols/call-edges/FTS5/embeddings in SQLite, and exposes lexical, semantic, and hybrid search plus call-graph navigation (`show`, `usages`, `impact`) through a CLI.
+CodeMap is a local-first code navigation tool for Python repositories. It indexes a codebase with an AST-based symbol extractor, stores symbols/call-edges/FTS5/embeddings in SQLite, and exposes lexical, semantic, and hybrid search plus call-graph navigation (`show`, `usages`, `impact`) through a CLI and Streamlit interface.
 
 Master's course project — Software Engineering / Code Intelligence.
+
+## Phase 6 results
+
+[Read the consolidated evaluation](docs/evaluation/README.md) for methods, charts and limitations.
+
+- Semantic search retrieved a labeled symbol in the top ten for 56 of 72 questions. Hybrid ranked one first for 29 of 72.
+- Twelve of 15 automated workflows completed using a labeled search result. Three needed a known target to continue downstream checks.
+- Replaying 15 saved Gemini explanations after fixing grouped citations yielded 209 accepted references out of 209. Factual errors in caller attribution remain.
+- The evaluation used AI-assisted labels and synthetic feedback. Independent usability testing remains open.
 
 ## Features
 
@@ -99,7 +108,7 @@ Session.patch    src/requests/sessions.py:661  self.request
 Session.delete   src/requests/sessions.py:671  self.request
 ```
 
-## Evaluation
+## Original Requests evaluation
 
 **Setup**
 
@@ -143,7 +152,7 @@ Evaluation outputs are saved to `eval/results_requests.json` and `eval/results_r
 python -m pytest -q
 ```
 
-Latest verified result: 69 passed in 4.85s.
+Latest Colab regression run — 285 tests and 7 subtests passed in 28.09 seconds.
 
 ## Project structure
 
@@ -166,7 +175,7 @@ eval/
 
 - **Call resolution is name-based** (no LSP/type inference), so `usages` and `impact` are reported as *probable* call sites. `Session.request` matching avoids common false positives via case-sensitive matching and generic-name filtering, but interface/dispatch cases remain approximate.
 - **Python only**; multi-language support would require Tree-sitter or LSP backends.
-- **Static corpus, full re-index**: incremental indexing on changed files is future work.
+- The CLI still uses full indexing. Repository Manager supports incremental refresh.
 - **Test-heavy corpora bias lexical/hybrid**: ranking could boost non-test source files or use query-adaptive fusion weights.
 - No MCP / editor integration yet; CLI and Streamlit are the current interfaces.
 
@@ -210,8 +219,6 @@ core functionality and repository management.
 
 ### Current limitations
 
-- Repository refresh performs full re-indexing.
-- Incremental indexing is not yet implemented.
 - Call relationships are approximate and name-based.
 - Registry concurrency testing is limited.
 - The workspace is stored locally.
@@ -360,18 +367,13 @@ when authorized to do so.
 - Sensitive-data screening is heuristic.
 - External API availability may vary.
 - Session persistence is limited to the active session.
-- Repository refresh performs full re-indexing.
 - Comprehensive revision-aware citations are pending.
 
 ### Future Work
 
-- Saved investigations and user feedback.
-- Incremental indexing.
-- Stale index detection and invalidation.
 - Improved repository ingestion safeguards.
 - Package-level search filters.
 - Revision-aware source citations.
-- Multi-repository retrieval evaluation.
 - Architecture-level question answering.
 - User usability evaluation.
 - Final project report and demonstration.
@@ -662,6 +664,4 @@ All tests passed in the tested Google Colab environment.
 - Additional Git and repository security controls.
 - Standalone benchmark automation.
 - Large repository and concurrent update stress testing.
-- Retrieval accuracy evaluation across unseen repositories.
-- Recall@K, MRR and citation quality measurements.
 - Independent usability evaluation.

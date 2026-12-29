@@ -141,70 +141,9 @@ not a comprehensive AI evaluation.
 - Missing API key fallback: Passed.
 - Dependency visualization: Passed.
 
-## Phase 4 - Saved Investigations and Feedback
+## Current status
 
-Status: Pending
-
-- Save investigation sessions.
-- Store search queries and selected symbols.
-- Save source references.
-- Add investigation history.
-- Add user feedback.
-- Support investigation retrieval and deletion.
-- Export investigation results.
-
-## Phase 5 - Incremental Indexing and Robustness
-
-Status: Pending
-
-- Detect changed files.
-- Detect deleted and renamed files.
-- Update affected symbols and call relationships.
-- Invalidate stale index entries.
-- Track repository revisions and file hashes.
-- Improve repository ingestion safeguards.
-- Handle large files and indexing failures.
-- Add package-level search filters.
-
-## Phase 6 - Comprehensive Evaluation
-
-Status: Pending
-
-- Expand evaluation to at least 60 queries.
-- Evaluate multiple repositories.
-- Establish independently reviewed relevance labels.
-- Compare lexical, semantic and hybrid retrieval.
-- Measure Recall@K and MRR.
-- Measure query latency and indexing time.
-- Measure disk usage.
-- Evaluate citation validity and factual grounding.
-- Document failure cases.
-- Evaluate end-to-end user workflows.
-- Conduct usability testing where practical.
-
-## Phase 7 - Final Documentation and Submission
-
-Status: Pending
-
-- Complete project proposal documentation.
-- Finalize README and architecture diagrams.
-- Document installation and reproducibility.
-- Prepare final evaluation results.
-- Prepare project report.
-- Prepare presentation and demonstration.
-- Review GitHub branches and pull requests.
-- Create required release tags.
-
-## Known Limitations
-
-- Static call resolution is approximate.
-- Dynamic runtime dispatch may not be resolved.
-- Incremental indexing is not yet implemented.
-- Sensitive-data screening is heuristic.
-- Citation validity does not guarantee factual accuracy.
-- External API latency and availability may vary.
-- Comprehensive revision-aware citations are pending.
-- Full retrieval and usability evaluations are pending.
+Phases 4 and 5 were published on feature/ui-development. Phase 6 technical evaluation is complete locally. The consolidated results are in [Phase 6 evaluation](docs/evaluation/README.md). Publication of Phase 6, independent usability evaluation and final submission remain open.
 
 ## 2026-12-29 — Phase 4: Saved Investigations and Feedback
 
@@ -331,24 +270,7 @@ Final regression test:
 - Documentation: Complete
 - Browser download reliability: Further validation required
 - Final security review: Passed (9 files scanned, 0 sensitive findings, 0 blocked files)
-- Git commit and push: Pending
-
-### Next Phase
-
-Phase 5 — Incremental Indexing and Robustness
-
-Planned work:
-
-- File content hashing.
-- Detection of added, modified and deleted files.
-- Incremental index updates.
-- Stale symbol and embedding removal.
-- Repository revision tracking.
-- Source reference freshness validation.
-- Indexing performance measurements.
-- Robustness and failure recovery testing.
-
----
+- Published at e7f67cd.
 
 ## 2026-12-29 — Phase 5: Incremental Indexing and Robustness
 
@@ -560,18 +482,17 @@ Final pre-commit security and file review completed.
 The review is heuristic and does not establish complete
 security or production readiness.
 
-Phase 5 commit and remote publication remain pending.
+Phase 5 published at a6cc29f.
 
-### Next Phase: Comprehensive Evaluation
+## Phase 6 — Comprehensive technical evaluation
 
-Planned activities:
+- Froze 72 questions and 132 AI-assisted labels across Click, HTTPX and Jinja. Independent human review was not performed.
+- Ran 216 searches. Semantic Hit@10 was 77.78% and hybrid Hit@1 was 40.28%.
+- Generated 15 Gemini explanations. Replayed saved responses using the revised grouped-reference parser. All 15 passed location checks after the change, up from five. Factual accuracy remains a separate question.
+- Verified 285 regression tests and seven subtests in Colab after the parser change.
+- Completed 12 of 15 workflows without fallback. Of 150 checks, 147 passed and three failed at retrieval. Test feedback was synthetic.
+- Preserved the original measurements alongside the replay and added reproducible charts and a workflow report.
 
-- Evaluate retrieval across multiple unseen repositories.
-- Prepare at least 60 evaluation queries.
-- Establish independently reviewed relevance labels.
-- Measure Recall@K and Mean Reciprocal Rank.
-- Compare lexical, semantic and hybrid retrieval.
-- Evaluate citation validity and explanation quality.
-- Analyze retrieval failures and performance trade-offs.
-- Evaluate end-to-end user journeys.
-- Conduct independent usability evaluation where feasible.
+### Remaining work
+
+Review the staged files, publish Phase 6 and prepare the final academic submission. Further evaluation should cover independent relevance judgments, browser usability and class-aware caller matching.

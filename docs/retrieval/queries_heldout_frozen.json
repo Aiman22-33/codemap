@@ -1,0 +1,2129 @@
+[
+  {
+    "id": "C01",
+    "repository": "click",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Find Group.add_command.",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.add_command",
+        "kind": "function",
+        "start_line": 2235,
+        "end_line": 2243
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Group.add_command"
+    ],
+    "independent_review": "pending",
+    "original_query": "Find Group.add_command."
+  },
+  {
+    "id": "C02",
+    "repository": "click",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Locate Command.format_help.",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command.format_help",
+        "kind": "function",
+        "start_line": 1274,
+        "end_line": 1291
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Command.format_help"
+    ],
+    "independent_review": "pending",
+    "original_query": "Locate Command.format_help."
+  },
+  {
+    "id": "C03",
+    "repository": "click",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Find Choice.normalize_choice.",
+    "relevant_symbols": [
+      {
+        "path": "src/click/types.py",
+        "qualname": "Choice.normalize_choice",
+        "kind": "function",
+        "start_line": 388,
+        "end_line": 406
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Choice.normalize_choice"
+    ],
+    "independent_review": "pending",
+    "original_query": "Find Choice.normalize_choice."
+  },
+  {
+    "id": "C04",
+    "repository": "click",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Locate Context.call_on_close.",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Context.call_on_close",
+        "kind": "function",
+        "start_line": 692,
+        "end_line": 702
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Context.call_on_close"
+    ],
+    "independent_review": "pending",
+    "original_query": "Locate Context.call_on_close."
+  },
+  {
+    "id": "C05",
+    "repository": "click",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are subcommands registered?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.add_command",
+        "kind": "function",
+        "start_line": 2235,
+        "end_line": 2243
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Group.add_command"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are subcommands registered?"
+  },
+  {
+    "id": "C06",
+    "repository": "click",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are subcommands resolved from user input?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.resolve_command",
+        "kind": "function",
+        "start_line": 2504,
+        "end_line": 2531
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.get_command",
+        "kind": "function",
+        "start_line": 2391,
+        "end_line": 2395
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Group.resolve_command",
+      "Group.get_command"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are subcommands resolved from user input?"
+  },
+  {
+    "id": "C07",
+    "repository": "click",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How does Click ask users for missing option values?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Option._consume_value",
+        "kind": "function",
+        "start_line": 4213,
+        "end_line": 4267
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Option.prompt_for_value",
+        "kind": "function",
+        "start_line": 4092,
+        "end_line": 4139
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Option._consume_value",
+      "Option.prompt_for_value"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Click ask users for missing option values?"
+  },
+  {
+    "id": "C08",
+    "repository": "click",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are input values checked against permitted choices?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/types.py",
+        "qualname": "Choice.convert",
+        "kind": "function",
+        "start_line": 436,
+        "end_line": 458
+      },
+      {
+        "path": "src/click/types.py",
+        "qualname": "Choice.normalize_choice",
+        "kind": "function",
+        "start_line": 388,
+        "end_line": 406
+      },
+      {
+        "path": "src/click/types.py",
+        "qualname": "Choice._normalized_mapping",
+        "kind": "function",
+        "start_line": 370,
+        "end_line": 386
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Choice.convert",
+      "Choice.normalize_choice"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are input values checked against permitted choices?"
+  },
+  {
+    "id": "C09",
+    "repository": "click",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How does Click validate filesystem paths?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/types.py",
+        "qualname": "Path.convert",
+        "kind": "function",
+        "start_line": 1132,
+        "end_line": 1204
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Path.convert"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Click validate filesystem paths?"
+  },
+  {
+    "id": "C10",
+    "repository": "click",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are command-line tokens scanned?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command._scan_tokens",
+        "kind": "function",
+        "start_line": 1550,
+        "end_line": 1772
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Command._scan_tokens"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are command-line tokens scanned?"
+  },
+  {
+    "id": "C11",
+    "repository": "click",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are positional arguments assigned?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command._assign_args",
+        "kind": "function",
+        "start_line": 1775,
+        "end_line": 1845
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Command._assign_args"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are positional arguments assigned?"
+  },
+  {
+    "id": "C12",
+    "repository": "click",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where is parameter type conversion implemented?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Parameter.type_cast_value",
+        "kind": "function",
+        "start_line": 3133,
+        "end_line": 3187
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Parameter.type_cast_value"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where is parameter type conversion implemented?"
+  },
+  {
+    "id": "C13",
+    "repository": "click",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "How are default values and environment variables prioritized?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Parameter._consume_value",
+        "kind": "function",
+        "start_line": 3084,
+        "end_line": 3131
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Parameter._consume_value"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are default values and environment variables prioritized?"
+  },
+  {
+    "id": "C14",
+    "repository": "click",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "How is an option decorator attached to a command?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/decorators.py",
+        "qualname": "option",
+        "kind": "function",
+        "start_line": 348,
+        "end_line": 373
+      },
+      {
+        "path": "src/click/decorators.py",
+        "qualname": "_param_memo",
+        "kind": "function",
+        "start_line": 310,
+        "end_line": 317
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "option",
+      "_param_memo"
+    ],
+    "independent_review": "pending",
+    "original_query": "How is an option decorator attached to a command?"
+  },
+  {
+    "id": "C15",
+    "repository": "click",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does argument parsing work from token scanning to positional assignment?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command._parse_args",
+        "kind": "function",
+        "start_line": 1385,
+        "end_line": 1446
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command._scan_tokens",
+        "kind": "function",
+        "start_line": 1550,
+        "end_line": 1772
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command._assign_args",
+        "kind": "function",
+        "start_line": 1775,
+        "end_line": 1845
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Command._parse_args",
+      "Command._scan_tokens",
+      "Command._assign_args"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does argument parsing work from token scanning to positional assignment?"
+  },
+  {
+    "id": "C16",
+    "repository": "click",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does Click execute a command callback?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Command.invoke",
+        "kind": "function",
+        "start_line": 1847,
+        "end_line": 1861
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Context.invoke",
+        "kind": "function",
+        "start_line": 872,
+        "end_line": 922
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "resolution_note": "Selected actual implementation instead of type overload declarations.",
+    "original_candidate_targets": [
+      "Command.invoke",
+      "Context.invoke"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Click execute a command callback?"
+  },
+  {
+    "id": "C17",
+    "repository": "click",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How are shell completion candidates generated?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/shell_completion.py",
+        "qualname": "ShellComplete.get_completions",
+        "kind": "function",
+        "start_line": 353,
+        "end_line": 365
+      },
+      {
+        "path": "src/click/shell_completion.py",
+        "qualname": "_resolve_context",
+        "kind": "function",
+        "start_line": 694,
+        "end_line": 756
+      },
+      {
+        "path": "src/click/shell_completion.py",
+        "qualname": "_resolve_incomplete",
+        "kind": "function",
+        "start_line": 759,
+        "end_line": 803
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "ShellComplete.get_completions",
+      "_resolve_context",
+      "_resolve_incomplete"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are shell completion candidates generated?"
+  },
+  {
+    "id": "C18",
+    "repository": "click",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How are chained subcommands resolved and executed?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.invoke",
+        "kind": "function",
+        "start_line": 2438,
+        "end_line": 2502
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.resolve_command",
+        "kind": "function",
+        "start_line": 2504,
+        "end_line": 2531
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Group.invoke",
+      "Group.resolve_command"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are chained subcommands resolved and executed?"
+  },
+  {
+    "id": "C19",
+    "repository": "click",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does Click validate and confirm non-boolean option values collected through interactive prompts?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Option.prompt_for_value",
+        "kind": "function",
+        "start_line": 4092,
+        "end_line": 4139
+      },
+      {
+        "path": "src/click/termui.py",
+        "qualname": "prompt",
+        "kind": "function",
+        "start_line": 168,
+        "end_line": 286
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Parameter.process_value",
+        "kind": "function",
+        "start_line": 3207,
+        "end_line": 3267
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "resolution_note": "Selected actual implementation instead of type overload declarations.",
+    "original_candidate_targets": [
+      "Option._consume_value",
+      "Option.prompt_for_value",
+      "prompt"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Click select and prompt for missing option values?"
+  },
+  {
+    "id": "C20",
+    "repository": "click",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "What happens when a required parameter is missing?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Parameter.process_value",
+        "kind": "function",
+        "start_line": 3207,
+        "end_line": 3267
+      },
+      {
+        "path": "src/click/exceptions.py",
+        "qualname": "MissingParameter.format_message",
+        "kind": "function",
+        "start_line": 184,
+        "end_line": 222
+      },
+      {
+        "path": "src/click/core.py",
+        "qualname": "Parameter.value_is_missing",
+        "kind": "function",
+        "start_line": 3189,
+        "end_line": 3205
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Parameter.process_value",
+      "MissingParameter.format_message"
+    ],
+    "independent_review": "pending",
+    "original_query": "What happens when a required parameter is missing?"
+  },
+  {
+    "id": "C21",
+    "repository": "click",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How does Click handle unknown subcommands?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/core.py",
+        "qualname": "Group.resolve_command",
+        "kind": "function",
+        "start_line": 2504,
+        "end_line": 2531
+      },
+      {
+        "path": "src/click/exceptions.py",
+        "qualname": "NoSuchCommand.format_message",
+        "kind": "function",
+        "start_line": 298,
+        "end_line": 301
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Group.resolve_command",
+      "NoSuchCommand.format_message"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Click handle unknown subcommands?"
+  },
+  {
+    "id": "C22",
+    "repository": "click",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How are invalid numeric ranges rejected or clamped?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/types.py",
+        "qualname": "_NumberRangeBase.convert",
+        "kind": "function",
+        "start_line": 637,
+        "end_line": 668
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "_NumberRangeBase.convert"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are invalid numeric ranges rejected or clamped?"
+  },
+  {
+    "id": "C23",
+    "repository": "click",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How are usage errors displayed to users?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/exceptions.py",
+        "qualname": "UsageError.show",
+        "kind": "function",
+        "start_line": 87,
+        "end_line": 111
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "UsageError.show"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are usage errors displayed to users?"
+  },
+  {
+    "id": "C24",
+    "repository": "click",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How are invalid UUID inputs handled?",
+    "relevant_symbols": [
+      {
+        "path": "src/click/types.py",
+        "qualname": "UUIDParameterType.convert",
+        "kind": "function",
+        "start_line": 862,
+        "end_line": 875
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "UUIDParameterType.convert"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are invalid UUID inputs handled?"
+  },
+  {
+    "id": "H01",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Locate Client.send.",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client.send",
+        "kind": "function",
+        "start_line": 879,
+        "end_line": 928
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Client.send"
+    ],
+    "independent_review": "pending",
+    "original_query": "Locate Client.send."
+  },
+  {
+    "id": "H02",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Find Response.raise_for_status.",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_models.py",
+        "qualname": "Response.raise_for_status",
+        "kind": "function",
+        "start_line": 794,
+        "end_line": 829
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Response.raise_for_status"
+    ],
+    "independent_review": "pending",
+    "original_query": "Find Response.raise_for_status."
+  },
+  {
+    "id": "H03",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Locate URL.copy_with.",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_urls.py",
+        "qualname": "URL.copy_with",
+        "kind": "function",
+        "start_line": 327,
+        "end_line": 340
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "URL.copy_with"
+    ],
+    "independent_review": "pending",
+    "original_query": "Locate URL.copy_with."
+  },
+  {
+    "id": "H04",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Find Timeout.as_dict.",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_config.py",
+        "qualname": "Timeout.as_dict",
+        "kind": "function",
+        "start_line": 132,
+        "end_line": 138
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Timeout.as_dict"
+    ],
+    "independent_review": "pending",
+    "original_query": "Find Timeout.as_dict."
+  },
+  {
+    "id": "H05",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "Which synchronous convenience functions initiate HTTP GET requests?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_api.py",
+        "qualname": "get",
+        "kind": "function",
+        "start_line": 174,
+        "end_line": 207
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client.get",
+        "kind": "function",
+        "start_line": 1036,
+        "end_line": 1063
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "get",
+      "Client.get"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are HTTP GET requests sent?"
+  },
+  {
+    "id": "H06",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are basic authentication headers generated?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_auth.py",
+        "qualname": "BasicAuth._build_auth_header",
+        "kind": "function",
+        "start_line": 139,
+        "end_line": 142
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "BasicAuth._build_auth_header"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are basic authentication headers generated?"
+  },
+  {
+    "id": "H07",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are cookies extracted from HTTP responses?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_models.py",
+        "qualname": "Cookies.extract_cookies",
+        "kind": "function",
+        "start_line": 1101,
+        "end_line": 1108
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Cookies.extract_cookies"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are cookies extracted from HTTP responses?"
+  },
+  {
+    "id": "H08",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How is JSON request content encoded?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_content.py",
+        "qualname": "encode_json",
+        "kind": "function",
+        "start_line": 176,
+        "end_line": 183
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "encode_json"
+    ],
+    "independent_review": "pending",
+    "original_query": "How is JSON request content encoded?"
+  },
+  {
+    "id": "H09",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are compressed gzip responses decoded?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_decoders.py",
+        "qualname": "GZipDecoder.decode",
+        "kind": "function",
+        "start_line": 95,
+        "end_line": 99
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "GZipDecoder.decode"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are compressed gzip responses decoded?"
+  },
+  {
+    "id": "H10",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are relative request URLs merged with the base URL?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "BaseClient._merge_url",
+        "kind": "function",
+        "start_line": 391,
+        "end_line": 411
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "BaseClient._merge_url"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are relative request URLs merged with the base URL?"
+  },
+  {
+    "id": "H11",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are default and request-specific headers combined?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "BaseClient._merge_headers",
+        "kind": "function",
+        "start_line": 424,
+        "end_line": 431
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "BaseClient._merge_headers"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are default and request-specific headers combined?"
+  },
+  {
+    "id": "H12",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "How are SSL contexts created?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_config.py",
+        "qualname": "create_ssl_context",
+        "kind": "function",
+        "start_line": 23,
+        "end_line": 69
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "create_ssl_context"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are SSL contexts created?"
+  },
+  {
+    "id": "H13",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are environment proxy settings retrieved?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_utils.py",
+        "qualname": "get_environment_proxies",
+        "kind": "function",
+        "start_line": 30,
+        "end_line": 76
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "get_environment_proxies"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are environment proxy settings retrieved?"
+  },
+  {
+    "id": "H14",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "How are form fields and file fields assembled into multipart upload chunks?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_multipart.py",
+        "qualname": "FileField.render",
+        "kind": "function",
+        "start_line": 219,
+        "end_line": 221
+      },
+      {
+        "path": "httpx/_multipart.py",
+        "qualname": "DataField.render",
+        "kind": "function",
+        "start_line": 110,
+        "end_line": 112
+      },
+      {
+        "path": "httpx/_multipart.py",
+        "qualname": "MultipartStream.iter_chunks",
+        "kind": "function",
+        "start_line": 258,
+        "end_line": 263
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "FileField.render",
+      "DataField.render",
+      "MultipartStream.iter_chunks"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are multipart upload fields rendered?"
+  },
+  {
+    "id": "H15",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does a synchronous request travel from the client to the HTTP transport?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client.send",
+        "kind": "function",
+        "start_line": 879,
+        "end_line": 928
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client._send_single_request",
+        "kind": "function",
+        "start_line": 1001,
+        "end_line": 1034
+      },
+      {
+        "path": "httpx/_transports/default.py",
+        "qualname": "HTTPTransport.handle_request",
+        "kind": "function",
+        "start_line": 230,
+        "end_line": 259
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client._send_handling_auth",
+        "kind": "function",
+        "start_line": 930,
+        "end_line": 962
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client._send_handling_redirects",
+        "kind": "function",
+        "start_line": 964,
+        "end_line": 999
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Client.send",
+      "Client._send_single_request",
+      "HTTPTransport.handle_request"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does a synchronous request travel from the client to the HTTP transport?"
+  },
+  {
+    "id": "H16",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does the synchronous HTTPX client follow redirects and construct subsequent requests?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client._send_handling_redirects",
+        "kind": "function",
+        "start_line": 964,
+        "end_line": 999
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "BaseClient._build_redirect_request",
+        "kind": "function",
+        "start_line": 475,
+        "end_line": 492
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Client._send_handling_redirects",
+      "BaseClient._build_redirect_request"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does HTTPX follow redirects and construct subsequent requests?"
+  },
+  {
+    "id": "H17",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How are asynchronous HTTP requests dispatched?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "AsyncClient.send",
+        "kind": "async_function",
+        "start_line": 1594,
+        "end_line": 1643
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "AsyncClient._send_single_request",
+        "kind": "async_function",
+        "start_line": 1717,
+        "end_line": 1749
+      },
+      {
+        "path": "httpx/_transports/default.py",
+        "qualname": "AsyncHTTPTransport.handle_async_request",
+        "kind": "async_function",
+        "start_line": 374,
+        "end_line": 403
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "AsyncClient._send_handling_auth",
+        "kind": "async_function",
+        "start_line": 1645,
+        "end_line": 1677
+      },
+      {
+        "path": "httpx/_client.py",
+        "qualname": "AsyncClient._send_handling_redirects",
+        "kind": "async_function",
+        "start_line": 1679,
+        "end_line": 1715
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "AsyncClient.send",
+      "AsyncClient._send_single_request",
+      "AsyncHTTPTransport.handle_async_request"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are asynchronous HTTP requests dispatched?"
+  },
+  {
+    "id": "H18",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does digest authentication process a server challenge?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_auth.py",
+        "qualname": "DigestAuth.auth_flow",
+        "kind": "function",
+        "start_line": 193,
+        "end_line": 222
+      },
+      {
+        "path": "httpx/_auth.py",
+        "qualname": "DigestAuth._parse_challenge",
+        "kind": "function",
+        "start_line": 224,
+        "end_line": 253
+      },
+      {
+        "path": "httpx/_auth.py",
+        "qualname": "DigestAuth._build_auth_header",
+        "kind": "function",
+        "start_line": 255,
+        "end_line": 301
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "DigestAuth.auth_flow",
+      "DigestAuth._parse_challenge",
+      "DigestAuth._build_auth_header"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does digest authentication process a server challenge?"
+  },
+  {
+    "id": "H19",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How are streamed response bytes converted into text during synchronous iteration?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_models.py",
+        "qualname": "Response.iter_bytes",
+        "kind": "function",
+        "start_line": 884,
+        "end_line": 905
+      },
+      {
+        "path": "httpx/_models.py",
+        "qualname": "Response.iter_text",
+        "kind": "function",
+        "start_line": 907,
+        "end_line": 924
+      },
+      {
+        "path": "httpx/_decoders.py",
+        "qualname": "TextDecoder.decode",
+        "kind": "function",
+        "start_line": 314,
+        "end_line": 315
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Response.iter_bytes",
+      "Response.iter_text",
+      "TextDecoder.decode"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are streamed response bytes converted into text?"
+  },
+  {
+    "id": "H20",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How does the synchronous HTTPX client handle excessive redirects?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_client.py",
+        "qualname": "Client._send_handling_redirects",
+        "kind": "function",
+        "start_line": 964,
+        "end_line": 999
+      },
+      {
+        "path": "httpx/_exceptions.py",
+        "qualname": "TooManyRedirects",
+        "kind": "class",
+        "start_line": 249,
+        "end_line": 252
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Client._send_handling_redirects",
+      "TooManyRedirects"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does HTTPX handle excessive redirects?"
+  },
+  {
+    "id": "H21",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How are lower-level transport exceptions converted into HTTPX exceptions?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_transports/default.py",
+        "qualname": "map_httpcore_exceptions",
+        "kind": "function",
+        "start_line": 96,
+        "end_line": 118
+      },
+      {
+        "path": "httpx/_transports/default.py",
+        "qualname": "_load_httpcore_exceptions",
+        "kind": "function",
+        "start_line": 74,
+        "end_line": 92
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "map_httpcore_exceptions"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are lower-level transport exceptions converted into HTTPX exceptions?"
+  },
+  {
+    "id": "H22",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "What happens when response content is accessed before being read?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_models.py",
+        "qualname": "Response.content",
+        "kind": "function",
+        "start_line": 636,
+        "end_line": 639
+      },
+      {
+        "path": "httpx/_exceptions.py",
+        "qualname": "ResponseNotRead",
+        "kind": "class",
+        "start_line": 338,
+        "end_line": 348
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Response.content",
+      "ResponseNotRead"
+    ],
+    "independent_review": "pending",
+    "original_query": "What happens when response content is accessed before being read?"
+  },
+  {
+    "id": "H23",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How are conflicting cookies with the same name handled?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_models.py",
+        "qualname": "Cookies.get",
+        "kind": "function",
+        "start_line": 1143,
+        "end_line": 1166
+      },
+      {
+        "path": "httpx/_exceptions.py",
+        "qualname": "CookieConflict",
+        "kind": "class",
+        "start_line": 280,
+        "end_line": 288
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Cookies.get",
+      "CookieConflict"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are conflicting cookies with the same name handled?"
+  },
+  {
+    "id": "H24",
+    "repository": "httpx",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How does HTTPX prevent a generator-backed request stream from being consumed twice?",
+    "relevant_symbols": [
+      {
+        "path": "httpx/_content.py",
+        "qualname": "IteratorByteStream.__iter__",
+        "kind": "function",
+        "start_line": 50,
+        "end_line": 64
+      },
+      {
+        "path": "httpx/_exceptions.py",
+        "qualname": "StreamConsumed",
+        "kind": "class",
+        "start_line": 309,
+        "end_line": 324
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "IteratorByteStream.__iter__",
+      "StreamConsumed"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does HTTPX prevent an iterator-based request stream from being consumed twice?"
+  },
+  {
+    "id": "J01",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Locate Template.render.",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Template.render",
+        "kind": "function",
+        "start_line": 1272,
+        "end_line": 1292
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Template.render"
+    ],
+    "independent_review": "pending",
+    "original_query": "Locate Template.render."
+  },
+  {
+    "id": "J02",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Find Environment.get_template.",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Environment.get_template",
+        "kind": "function",
+        "start_line": 981,
+        "end_line": 1015
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Environment.get_template"
+    ],
+    "independent_review": "pending",
+    "original_query": "Find Environment.get_template."
+  },
+  {
+    "id": "J03",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Locate FileSystemLoader.get_source.",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/loaders.py",
+        "qualname": "FileSystemLoader.get_source",
+        "kind": "function",
+        "start_line": 194,
+        "end_line": 226
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "FileSystemLoader.get_source"
+    ],
+    "independent_review": "pending",
+    "original_query": "Locate FileSystemLoader.get_source."
+  },
+  {
+    "id": "J04",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "exact_identifier",
+    "query": "Find SandboxedEnvironment.is_safe_attribute.",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "SandboxedEnvironment.is_safe_attribute",
+        "kind": "function",
+        "start_line": 248,
+        "end_line": 255
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "SandboxedEnvironment.is_safe_attribute"
+    ],
+    "independent_review": "pending",
+    "original_query": "Find SandboxedEnvironment.is_safe_attribute."
+  },
+  {
+    "id": "J05",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are templates created directly from strings?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Environment.from_string",
+        "kind": "function",
+        "start_line": 1089,
+        "end_line": 1108
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Environment.from_string"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are templates created directly from strings?"
+  },
+  {
+    "id": "J06",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are templates rendered asynchronously?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Template.render_async",
+        "kind": "async_function",
+        "start_line": 1294,
+        "end_line": 1315
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Template.render_async"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are templates rendered asynchronously?"
+  },
+  {
+    "id": "J07",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are missing values replaced with defaults?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/filters.py",
+        "qualname": "do_default",
+        "kind": "function",
+        "start_line": 546,
+        "end_line": 576
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "do_default"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are missing values replaced with defaults?"
+  },
+  {
+    "id": "J08",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are template values converted into JSON?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/filters.py",
+        "qualname": "do_tojson",
+        "kind": "function",
+        "start_line": 1690,
+        "end_line": 1715
+      },
+      {
+        "path": "src/jinja2/utils.py",
+        "qualname": "htmlsafe_json_dumps",
+        "kind": "function",
+        "start_line": 637,
+        "end_line": 674
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "do_tojson"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are template values converted into JSON?"
+  },
+  {
+    "id": "J09",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "functionality",
+    "query": "How are variables resolved within a template context?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/runtime.py",
+        "qualname": "Context.resolve",
+        "kind": "function",
+        "start_line": 212,
+        "end_line": 227
+      },
+      {
+        "path": "src/jinja2/runtime.py",
+        "qualname": "Context.resolve_or_missing",
+        "kind": "function",
+        "start_line": 229,
+        "end_line": 245
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Context.resolve",
+      "Context.resolve_or_missing"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are variables resolved within a template context?"
+  },
+  {
+    "id": "J10",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are template strings converted into tokens?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/lexer.py",
+        "qualname": "Lexer.tokenize",
+        "kind": "function",
+        "start_line": 604,
+        "end_line": 613
+      },
+      {
+        "path": "src/jinja2/lexer.py",
+        "qualname": "Lexer.tokeniter",
+        "kind": "function",
+        "start_line": 669,
+        "end_line": 868
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Lexer.tokenize",
+      "Lexer.tokeniter"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are template strings converted into tokens?"
+  },
+  {
+    "id": "J11",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are conditional statements parsed?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/parser.py",
+        "qualname": "Parser.parse_if",
+        "kind": "function",
+        "start_line": 251,
+        "end_line": 267
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Parser.parse_if"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are conditional statements parsed?"
+  },
+  {
+    "id": "J12",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where is Python code generated for template loops?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/compiler.py",
+        "qualname": "CodeGenerator.visit_For",
+        "kind": "function",
+        "start_line": 1175,
+        "end_line": 1312
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "CodeGenerator.visit_For"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where is Python code generated for template loops?"
+  },
+  {
+    "id": "J13",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "Where are template inheritance statements compiled?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/compiler.py",
+        "qualname": "CodeGenerator.visit_Extends",
+        "kind": "function",
+        "start_line": 994,
+        "end_line": 1034
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "CodeGenerator.visit_Extends"
+    ],
+    "independent_review": "pending",
+    "original_query": "Where are template inheritance statements compiled?"
+  },
+  {
+    "id": "J14",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "implementation",
+    "query": "How are bytecode cache keys generated?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/bccache.py",
+        "qualname": "BytecodeCache.get_cache_key",
+        "kind": "function",
+        "start_line": 150,
+        "end_line": 157
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "BytecodeCache.get_cache_key"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are bytecode cache keys generated?"
+  },
+  {
+    "id": "J15",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does Jinja load a named filesystem template, compile it on a cache miss, and construct the template object?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Environment._load_template",
+        "kind": "function",
+        "start_line": 956,
+        "end_line": 978
+      },
+      {
+        "path": "src/jinja2/loaders.py",
+        "qualname": "BaseLoader.load",
+        "kind": "function",
+        "start_line": 108,
+        "end_line": 149
+      },
+      {
+        "path": "src/jinja2/loaders.py",
+        "qualname": "FileSystemLoader.get_source",
+        "kind": "function",
+        "start_line": 194,
+        "end_line": 226
+      },
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Environment.compile",
+        "kind": "function",
+        "start_line": 731,
+        "end_line": 770
+      },
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Environment.get_template",
+        "kind": "function",
+        "start_line": 981,
+        "end_line": 1015
+      },
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Template.from_code",
+        "kind": "function",
+        "start_line": 1214,
+        "end_line": 1228
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "resolution_note": "Selected actual implementation instead of type overload declarations.",
+    "original_candidate_targets": [
+      "Environment._load_template",
+      "BaseLoader.load",
+      "FileSystemLoader.get_source",
+      "Environment.compile"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Jinja load and compile a template from disk?"
+  },
+  {
+    "id": "J16",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does ordinary synchronous template rendering initialize its execution context?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Template.render",
+        "kind": "function",
+        "start_line": 1272,
+        "end_line": 1292
+      },
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Template.new_context",
+        "kind": "function",
+        "start_line": 1369,
+        "end_line": 1384
+      },
+      {
+        "path": "src/jinja2/runtime.py",
+        "qualname": "new_context",
+        "kind": "function",
+        "start_line": 93,
+        "end_line": 119
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Template.render",
+      "Template.new_context",
+      "new_context"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does template rendering initialize its execution context?"
+  },
+  {
+    "id": "J17",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How is template source converted into an abstract syntax tree?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/environment.py",
+        "qualname": "Environment._parse",
+        "kind": "function",
+        "start_line": 617,
+        "end_line": 621
+      },
+      {
+        "path": "src/jinja2/parser.py",
+        "qualname": "Parser.parse",
+        "kind": "function",
+        "start_line": 1037,
+        "end_line": 1041
+      },
+      {
+        "path": "src/jinja2/parser.py",
+        "qualname": "Parser.subparse",
+        "kind": "function",
+        "start_line": 990,
+        "end_line": 1035
+      },
+      {
+        "path": "src/jinja2/parser.py",
+        "qualname": "Parser.__init__",
+        "kind": "function",
+        "start_line": 53,
+        "end_line": 74
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Environment._parse",
+      "Parser.parse",
+      "Parser.subparse"
+    ],
+    "independent_review": "pending",
+    "original_query": "How is template source converted into an abstract syntax tree?"
+  },
+  {
+    "id": "J18",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How is compiled template bytecode retrieved from the filesystem cache?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/bccache.py",
+        "qualname": "BytecodeCache.get_bucket",
+        "kind": "function",
+        "start_line": 163,
+        "end_line": 177
+      },
+      {
+        "path": "src/jinja2/bccache.py",
+        "qualname": "FileSystemBytecodeCache.load_bytecode",
+        "kind": "function",
+        "start_line": 260,
+        "end_line": 273
+      },
+      {
+        "path": "src/jinja2/bccache.py",
+        "qualname": "Bucket.load_bytecode",
+        "kind": "function",
+        "start_line": 63,
+        "end_line": 80
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "BytecodeCache.get_bucket",
+      "FileSystemBytecodeCache.load_bytecode",
+      "Bucket.load_bytecode"
+    ],
+    "independent_review": "pending",
+    "original_query": "How is compiled template bytecode retrieved from the filesystem cache?"
+  },
+  {
+    "id": "J19",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "architecture",
+    "query": "How does Jinja check attributes obtained through Python attribute lookup and represent unsafe access in the sandbox?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "SandboxedEnvironment.getattr",
+        "kind": "function",
+        "start_line": 312,
+        "end_line": 330
+      },
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "SandboxedEnvironment.is_safe_attribute",
+        "kind": "function",
+        "start_line": 248,
+        "end_line": 255
+      },
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "SandboxedEnvironment.unsafe_undefined",
+        "kind": "function",
+        "start_line": 332,
+        "end_line": 340
+      },
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "is_internal_attribute",
+        "kind": "function",
+        "start_line": 115,
+        "end_line": 149
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "SandboxedEnvironment.getattr",
+      "SandboxedEnvironment.is_safe_attribute",
+      "SandboxedEnvironment.unsafe_undefined"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does the sandbox control access to object attributes?"
+  },
+  {
+    "id": "J20",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "What happens when a requested template file cannot be found?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/loaders.py",
+        "qualname": "FileSystemLoader.get_source",
+        "kind": "function",
+        "start_line": 194,
+        "end_line": 226
+      },
+      {
+        "path": "src/jinja2/exceptions.py",
+        "qualname": "TemplateNotFound",
+        "kind": "class",
+        "start_line": 18,
+        "end_line": 50
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "FileSystemLoader.get_source",
+      "TemplateNotFound"
+    ],
+    "independent_review": "pending",
+    "original_query": "What happens when a requested template file cannot be found?"
+  },
+  {
+    "id": "J21",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How are template syntax errors raised?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/parser.py",
+        "qualname": "Parser.fail",
+        "kind": "function",
+        "start_line": 76,
+        "end_line": 88
+      },
+      {
+        "path": "src/jinja2/exceptions.py",
+        "qualname": "TemplateSyntaxError",
+        "kind": "class",
+        "start_line": 88,
+        "end_line": 136
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Parser.fail",
+      "TemplateSyntaxError"
+    ],
+    "independent_review": "pending",
+    "original_query": "How are template syntax errors raised?"
+  },
+  {
+    "id": "J22",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How does Jinja reject parent-directory traversal in template path strings?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/loaders.py",
+        "qualname": "split_template_path",
+        "kind": "function",
+        "start_line": 25,
+        "end_line": 39
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "split_template_path"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Jinja prevent directory traversal in template paths?"
+  },
+  {
+    "id": "J23",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How does Jinja raise errors on unsupported operations involving undefined values, including StrictUndefined?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/runtime.py",
+        "qualname": "Undefined._fail_with_undefined_error",
+        "kind": "function",
+        "start_line": 853,
+        "end_line": 859
+      },
+      {
+        "path": "src/jinja2/runtime.py",
+        "qualname": "StrictUndefined",
+        "kind": "class",
+        "start_line": 1039,
+        "end_line": 1062
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "Undefined._fail_with_undefined_error",
+      "StrictUndefined"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does Jinja raise errors for undefined variables?"
+  },
+  {
+    "id": "J24",
+    "repository": "jinja",
+    "split": "heldout",
+    "category": "error_handling",
+    "query": "How does the sandbox reject unsafe callable objects?",
+    "relevant_symbols": [
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "SandboxedEnvironment.call",
+        "kind": "function",
+        "start_line": 386,
+        "end_line": 399
+      },
+      {
+        "path": "src/jinja2/sandbox.py",
+        "qualname": "SandboxedEnvironment.is_safe_callable",
+        "kind": "function",
+        "start_line": 257,
+        "end_line": 266
+      },
+      {
+        "path": "src/jinja2/exceptions.py",
+        "qualname": "SecurityError",
+        "kind": "class",
+        "start_line": 157,
+        "end_line": 160
+      }
+    ],
+    "unresolved_targets": [],
+    "review_status": "ai_assisted_pending_human_review",
+    "original_candidate_targets": [
+      "SandboxedEnvironment.call",
+      "SandboxedEnvironment.is_safe_callable",
+      "SecurityError"
+    ],
+    "independent_review": "pending",
+    "original_query": "How does the sandbox reject unsafe callable objects?"
+  }
+]

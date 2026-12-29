@@ -1,0 +1,16 @@
+id,repository,category,query,selected_symbol,selection,first_relevant_rank,callers,callees,impact_levels,error,search_results,relevant_top10,symbol_inspection,find_usages,find_callees,impact_analysis,local_explanation,source_freshness,investigation_persistence,feedback_json_export,passed_checks,failed_checks,skipped_checks,workflow_passed,duration_ms
+C01,click,exact_identifier,Find Group.add_command.,Group.add_command,retrieved_relevant,1,2,2,1,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1554.663
+C06,click,functionality,How are subcommands resolved from user input?,Group.resolve_command,reference_fallback,,4,8,2,,PASS,FAIL,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,9,1,0,False,1761.641
+C11,click,implementation,Where are positional arguments assigned?,Command._assign_args,retrieved_relevant,3,1,21,2,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,2991.478
+C15,click,architecture,How does argument parsing work from token scanning to positional assignment?,Command._scan_tokens,retrieved_relevant,2,1,30,2,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,3330.761
+C24,click,error_handling,How are invalid UUID inputs handled?,UUIDParameterType.convert,retrieved_relevant,1,1,6,1,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1394.223
+H01,httpx,exact_identifier,Locate Client.send.,Client.send,retrieved_relevant,1,4,7,2,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1008.869
+H06,httpx,functionality,How are basic authentication headers generated?,BasicAuth._build_auth_header,retrieved_relevant,5,4,5,2,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1358.287
+H11,httpx,implementation,Where are default and request-specific headers combined?,BaseClient._merge_headers,reference_fallback,,1,2,2,,PASS,FAIL,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,9,1,0,False,1054.543
+H17,httpx,architecture,How are asynchronous HTTP requests dispatched?,AsyncHTTPTransport.handle_async_request,retrieved_relevant,5,2,8,2,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1502.471
+H21,httpx,error_handling,How are lower-level transport exceptions converted into HTTPX exceptions?,map_httpcore_exceptions,reference_fallback,,6,7,2,,PASS,FAIL,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,9,1,0,False,1865.599
+J01,jinja,exact_identifier,Locate Template.render.,Template.render,retrieved_relevant,1,0,7,0,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1248.203
+J06,jinja,functionality,How are templates rendered asynchronously?,Template.render_async,retrieved_relevant,1,1,6,1,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1261.085
+J11,jinja,implementation,Where are conditional statements parsed?,Parser.parse_if,retrieved_relevant,4,0,10,0,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,1298.131
+J15,jinja,architecture,"How does Jinja load a named filesystem template, compile it on a cache miss, and construct the template object?",Environment.get_template,retrieved_relevant,1,1,3,1,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,747.841
+J21,jinja,error_handling,How are template syntax errors raised?,TemplateSyntaxError,retrieved_relevant,1,9,0,2,,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,10,0,0,True,772.141
