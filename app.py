@@ -6,7 +6,9 @@ from contextlib import closing
 from codemap.db import connect
 from codemap.repository_manager import RepositoryManager
 from codemap.search import search
-from codemap.navigation import find_symbol, get_usages, get_impact
+from codemap.explanation import explain_symbol
+from codemap.visualization import build_dependency_graph
+from codemap.navigation import find_symbol, get_usages, get_impact, get_callees
 
 
 st.set_page_config(
@@ -320,10 +322,12 @@ symbol = st.text_input(
     key=f"symbol_{selected_id}"
 )
 
-tab1, tab2, tab3 = st.tabs([
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Inspect Symbol",
     "Find Usages",
-    "Impact Analysis"
+    "Impact Analysis",
+    "Find Callees",
+    "Explain Symbol"
 ])
 
 
@@ -491,3 +495,612 @@ with tab3:
 
             except Exception as e:
                 st.error(f"Impact analysis failed: {e}")
+
+
+
+# ==========================================
+# Find Callees
+# ==========================================
+
+with tab4:
+
+    st.subheader("Outgoing Dependencies")
+
+    st.caption(
+        "Explore functions called by the selected symbol. "
+        "Matches are inferred from static source analysis "
+        "and are not guaranteed runtime dependencies."
+    )
+
+    callee_limit = st.slider(
+        "Maximum outgoing calls",
+        10,
+        100,
+        50,
+        key="callee_limit"
+    )
+
+    if st.button("Find Outgoing Calls"):
+
+        if not symbol.strip():
+            st.warning("Enter a symbol name.")
+
+        else:
+            try:
+                with closing(connect(db_path)) as conn:
+                    target, callees = get_callees(
+                        conn,
+                        symbol.strip(),
+                        limit=callee_limit
+                    )
+
+                if target is None:
+                    st.warning("Symbol not found.")
+
+                elif not callees:
+                    st.info("No outgoing calls found.")
+
+                else:
+                    st.success(
+                        f"Found {len(callees)} outgoing call sites"
+                    )
+
+                    st.write(
+                        "**Selected symbol:**",
+                        target["qualname"]
+                    )
+
+                    st.caption(
+                        f"Source: {target['path']}:"
+                        f"{target['start_line']}-"
+                        f"{target['end_line']}"
+                    )
+
+                    probable = sum(
+                        c["status"] == "Probable match"
+                        for c in callees
+                    )
+
+                    ambiguous = sum(
+                        c["status"] == "Ambiguous"
+                        for c in callees
+                    )
+
+                    unresolved = sum(
+                        c["status"] == "Unresolved"
+                        for c in callees
+                    )
+
+                    c1, c2, c3 = st.columns(3)
+
+                    c1.metric("Probable matches", probable)
+                    c2.metric("Ambiguous", ambiguous)
+                    c3.metric("Unresolved", unresolved)
+
+                    st.divider()
+
+                    st.subheader("Dependency Graph")
+
+                    st.caption(
+                        "Blue: selected symbol | "
+                        "Green: probable match | "
+                        "Yellow: ambiguous | "
+                        "Grey: unresolved"
+                    )
+
+                    graph = build_dependency_graph(
+                        target, callees
+                    )
+
+                    st.graphviz_chart(graph)
+
+                    st.caption(
+                        "The graph shows direct outgoing calls "
+                        "and top-ranked candidate definitions. "
+                        "Dashed arrows indicate uncertainty."
+                    )
+
+                    st.divider()
+                    st.subheader("Detailed Call Results")
+
+                    for i, callee in enumerate(callees, 1):
+
+                        status = callee["status"]
+
+                        icon = {
+                            "Probable match": "🟢",
+                            "Ambiguous": "🟡",
+                            "Unresolved": "⚪"
+                        }.get(status, "⚪")
+
+                        with st.expander(
+                            f"{icon} {i}. {callee['call']} "
+                            f"— Line {callee['call_line']} "
+                            f"— {status}"
+                        ):
+
+                            st.write(
+                                "**Call site:**",
+                                f"{callee['call_file']}:"
+                                f"{callee['call_line']}"
+                            )
+
+                            st.write("**Status:**", status)
+
+                            candidates = callee["candidates"]
+
+                            if candidates:
+
+                                best = candidates[0]
+
+                                st.write(
+                                    "**Top-ranked candidate:**",
+                                    best["qualname"]
+                                )
+
+                                st.caption(
+                                    f"{best['path']}:"
+                                    f"{best['start_line']}"
+                                )
+
+                                st.dataframe(
+                                    [
+                                        {
+                                            "Rank": rank,
+                                            "Definition": c["qualname"],
+                                            "Type": c["kind"],
+                                            "File": c["path"],
+                                            "Start line": c["start_line"],
+                                            "End line": c["end_line"],
+                                            "Score": c.get(
+                                                "resolution_score", 0
+                                            )
+                                        }
+                                        for rank, c in enumerate(
+                                            candidates, 1
+                                        )
+                                    ],
+                                    use_container_width=True,
+                                    hide_index=True
+                                )
+
+                                st.caption(
+                                    "Scores are heuristic ranking "
+                                    "values, not probabilities."
+                                )
+
+                            else:
+                                st.info(
+                                    "No matching indexed definition. "
+                                    "This may be a built-in function, "
+                                    "external dependency or "
+                                    "unresolved dynamic call."
+                                )
+
+            except Exception as e:
+                st.error(f"Callee navigation failed: {e}")
+
+
+
+# ==========================================
+# Explain Symbol
+# ==========================================
+
+
+with tab5:
+
+    st.subheader("Source-Grounded Code Explanation")
+
+    st.caption(
+        "Understand Python symbols using indexed source "
+        "code, documentation and probable dependencies."
+    )
+
+    explanation_mode = st.radio(
+        "Explanation mode",
+        [
+            "Local source-based explanation",
+            "Gemini AI explanation"
+        ],
+        key=f"explanation_mode_{selected_id}"
+    )
+
+    use_ai = explanation_mode == "Gemini AI explanation"
+
+    consent = False
+
+    if use_ai:
+
+        st.warning(
+            "AI mode sends selected repository evidence "
+            "to Google Gemini. Only proceed if you are "
+            "authorized to share this source code."
+        )
+
+        consent = st.checkbox(
+            "I authorize sending the selected source "
+            "evidence to Gemini.",
+            key=f"ai_consent_{selected_id}_{symbol.strip()}"
+        )
+
+    # Identify the current repository and index version
+    index_path = Path(db_path)
+
+    index_version = (
+        index_path.stat().st_mtime_ns
+        if index_path.exists()
+        else None
+    )
+
+    explanation_context = (
+        selected_id,
+        str(db_path),
+        index_version,
+        symbol.strip(),
+        explanation_mode,
+        consent
+    )
+
+    # Clear previous results when the context changes
+    if (
+        st.session_state.get("explanation_context")
+        != explanation_context
+    ):
+        st.session_state.pop("explanation_result", None)
+        st.session_state.pop("ai_explanation_result", None)
+        st.session_state.pop("explanation_notice", None)
+
+        st.session_state["explanation_context"] = (
+            explanation_context
+        )
+
+    generate_clicked = st.button(
+        "Generate Explanation",
+        disabled=use_ai and not consent,
+        key="generate_code_explanation"
+    )
+
+    if generate_clicked:
+
+        st.session_state.pop("explanation_result", None)
+        st.session_state.pop("ai_explanation_result", None)
+        st.session_state.pop("explanation_notice", None)
+
+        if not symbol.strip():
+
+            st.warning("Enter a symbol name.")
+
+        else:
+
+            try:
+
+                with closing(connect(db_path)) as conn:
+
+                    result = explain_symbol(
+                        conn,
+                        symbol.strip()
+                    )
+
+                if result is None:
+
+                    st.warning("Symbol not found.")
+
+                else:
+
+                    st.session_state[
+                        "explanation_result"
+                    ] = result
+
+                    if use_ai:
+
+                        try:
+
+                            from codemap.llm_explanation import (
+                                generate_ai_explanation
+                            )
+
+                            with st.spinner(
+                                "Generating AI explanation..."
+                            ):
+
+                                ai_result = generate_ai_explanation(
+                                    result,
+                                    allow_external=consent,
+                                    max_attempts=4
+                                )
+
+                            validation = ai_result[
+                                "citation_validation"
+                            ]
+
+                            if validation["passed"]:
+
+                                st.session_state[
+                                    "ai_explanation_result"
+                                ] = ai_result
+
+                            else:
+
+                                st.session_state[
+                                    "explanation_notice"
+                                ] = (
+                                    "AI citation validation failed. "
+                                    "Showing the local explanation."
+                                )
+
+                        except PermissionError:
+
+                            st.session_state[
+                                "explanation_notice"
+                            ] = (
+                                "External generation blocked by "
+                                "privacy or permission checks. "
+                                "Showing the local explanation."
+                            )
+
+                        except Exception:
+
+                            st.session_state[
+                                "explanation_notice"
+                            ] = (
+                                "AI generation is unavailable. "
+                                "Check API configuration, quota "
+                                "or connectivity. Showing the "
+                                "local explanation."
+                            )
+
+            except Exception:
+
+                st.error(
+                    "Unable to retrieve the selected "
+                    "symbol explanation."
+                )
+
+    # Restore results across Streamlit reruns
+    result = st.session_state.get(
+        "explanation_result"
+    )
+
+    ai_result = st.session_state.get(
+        "ai_explanation_result"
+    )
+
+    notice = st.session_state.get(
+        "explanation_notice"
+    )
+
+    if notice:
+
+        st.warning(notice)
+
+    # AI explanation section
+    if ai_result is not None:
+
+        st.success(
+            "AI explanation generated. "
+            "Citation reference checks passed."
+        )
+
+        st.caption(
+            f"Model: {ai_result['model']}"
+        )
+
+        st.subheader("Gemini AI Explanation")
+
+        st.markdown(
+            ai_result["explanation"]
+        )
+
+        validation = ai_result[
+            "citation_validation"
+        ]
+
+        security = ai_result[
+            "security_screening"
+        ]
+
+        st.subheader("AI Evaluation Metrics")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Citation validity",
+            f"{validation['citation_validity']}%"
+        )
+
+        col2.metric(
+            "Latency",
+            f"{ai_result['latency_seconds']} s"
+        )
+
+        col3.metric(
+            "Total tokens",
+            ai_result["total_tokens"]
+            if ai_result["total_tokens"] is not None
+            else "N/A"
+        )
+
+        col4, col5, col6 = st.columns(3)
+
+        col4.metric(
+            "Unique citations",
+            validation["total_citations"]
+        )
+
+        col5.metric(
+            "Unsupported citations",
+            validation["unsupported_citations"]
+        )
+
+        col6.metric(
+            "API attempts",
+            ai_result["attempts"]
+        )
+
+        with st.expander("Citation Validation Details"):
+
+            st.dataframe(
+                validation["details"],
+                use_container_width=True,
+                hide_index=True
+            )
+
+        with st.expander("Privacy and Token Metrics"):
+
+            st.write(
+                "Security screening passed:",
+                security["passed"]
+            )
+
+            st.write(
+                "Sensitive-data findings:",
+                security["total_findings"]
+            )
+
+            st.write(
+                "Input tokens:",
+                ai_result["input_tokens"]
+            )
+
+            st.write(
+                "Output tokens:",
+                ai_result["output_tokens"]
+            )
+
+            st.write(
+                "Prompt characters:",
+                ai_result["prompt_characters"]
+            )
+
+        st.info(
+            "Citation validation checks source references, "
+            "not the factual accuracy of every AI claim. "
+            "Review the supporting source evidence below."
+        )
+
+        st.divider()
+
+    # Local source-grounded explanation
+    if result is not None:
+
+        st.subheader("Local Source-Based Explanation")
+
+        st.success(
+            f"Explanation: {result['symbol']}"
+        )
+
+        st.caption(
+            f"Source: {result['file']}:"
+            f"{result['start_line']}-"
+            f"{result['end_line']}"
+        )
+
+        st.write(
+            "**Symbol type:**",
+            result["kind"]
+        )
+
+        st.subheader("Purpose")
+
+        purpose = result["purpose"]
+
+        summary = purpose.split(
+            chr(10) * 2
+        )[0]
+
+        st.text(summary)
+
+        with st.expander("Full Documentation"):
+
+            st.text(purpose)
+
+        with st.expander("Function Signature"):
+
+            st.code(
+                result["signature"] or "",
+                language="python"
+            )
+
+        col1, col2 = st.columns(2)
+
+        col1.metric(
+            "Outgoing calls shown",
+            len(result["callees"])
+        )
+
+        col2.metric(
+            "Probable callers shown",
+            len(result["callers"])
+        )
+
+        st.subheader("Outgoing Dependencies")
+
+        if result["callees"]:
+
+            st.dataframe(
+                [
+                    {
+                        "Call": c["call"],
+                        "Status": c["status"],
+                        "Call-site citation": c["citation"],
+                        "Top candidate": (
+                            c["definition"] or "Unknown"
+                        ),
+                        "Definition citation": (
+                            c["definition_citation"] or "N/A"
+                        )
+                    }
+                    for c in result["callees"]
+                ],
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+
+            st.info("No outgoing calls found.")
+
+        st.subheader("Probable Callers")
+
+        if result["callers"]:
+
+            st.dataframe(
+                [
+                    {
+                        "Caller": c["symbol"],
+                        "Call-site citation": c["citation"]
+                    }
+                    for c in result["callers"]
+                ],
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+
+            st.info("No probable callers found.")
+
+        with st.expander("Supporting Source Code"):
+
+            st.caption(
+                f"{result['file']}:"
+                f"{result['start_line']}-"
+                f"{result['end_line']}"
+            )
+
+            st.code(
+                result["source"] or "",
+                language="python"
+            )
+
+        st.subheader("Explanation Limitations")
+
+        for limitation in result["limitations"]:
+
+            st.write("-", limitation)
+
+        st.info(
+            "The local explanation is extracted from "
+            "indexed source evidence and does not "
+            "require an external AI service."
+        )
