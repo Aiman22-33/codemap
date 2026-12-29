@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 from datetime import datetime, timezone
 
-from .indexer import index_repo
+from .incremental_indexer import incremental_index_repo
 
 
 
@@ -91,7 +91,7 @@ class RepositoryManager:
 
         db_path = self.index_dir / f"{repo_id}.db"
 
-        stats = index_repo(
+        stats = incremental_index_repo(
             str(root),
             str(db_path),
             embed=embed
@@ -106,6 +106,17 @@ class RepositoryManager:
             "files": stats["files"],
             "symbols": stats["symbols"],
             "edges": stats["edges"],
+            "indexing_mode": stats["mode"],
+            "added_files": stats["added_files"],
+            "modified_files": stats["modified_files"],
+            "deleted_files": stats["deleted_files"],
+            "unchanged_files": stats["unchanged_files"],
+            "reindexed_files": stats["reindexed_files"],
+            "removed_symbols": stats["removed_symbols"],
+            "generated_embeddings": stats["generated_embeddings"],
+            "indexing_seconds": stats["elapsed_seconds"],
+            "revision": stats["revision"],
+            "embedding_model": stats["embedding_model"],
             "size_mb": round(
                 db_path.stat().st_size / 1024 / 1024, 2
             ),
@@ -125,7 +136,7 @@ class RepositoryManager:
         repositories = self._load()
         repo = self.get_repository(repo_id)
 
-        stats = index_repo(
+        stats = incremental_index_repo(
             repo["path"],
             repo["db_path"],
             embed=repo["embed"]
@@ -135,6 +146,17 @@ class RepositoryManager:
             "files": stats["files"],
             "symbols": stats["symbols"],
             "edges": stats["edges"],
+            "indexing_mode": stats["mode"],
+            "added_files": stats["added_files"],
+            "modified_files": stats["modified_files"],
+            "deleted_files": stats["deleted_files"],
+            "unchanged_files": stats["unchanged_files"],
+            "reindexed_files": stats["reindexed_files"],
+            "removed_symbols": stats["removed_symbols"],
+            "generated_embeddings": stats["generated_embeddings"],
+            "indexing_seconds": stats["elapsed_seconds"],
+            "revision": stats["revision"],
+            "embedding_model": stats["embedding_model"],
             "size_mb": round(
                 Path(repo["db_path"]).stat().st_size
                 / 1024 / 1024, 2

@@ -4,6 +4,11 @@ from pathlib import Path
 from contextlib import closing
 
 from codemap.db import connect
+
+from codemap.repository_health_ui import (
+    render_repository_health,
+    render_reference_freshness
+)
 from codemap.repository_manager import RepositoryManager
 from codemap.search import search
 from codemap.explanation import explain_symbol
@@ -144,10 +149,14 @@ if st.sidebar.button("🔄 Refresh Repository"):
 
     with st.spinner("Refreshing repository index..."):
         try:
-            manager.refresh_repository(selected_id)
+            refreshed = manager.refresh_repository(
+                selected_id
+            )
 
             st.session_state["repo_message"] = (
-                f"{selected_repo['name']} refreshed successfully!"
+                f"{refreshed['name']} refreshed successfully! "
+                f"Mode: {refreshed['indexing_mode']}. "
+                f"Reindexed: {refreshed['reindexed_files']} files."
             )
 
             st.rerun()
@@ -198,6 +207,10 @@ if not Path(db_path).is_file():
     st.stop()
 
 st.info(f"Active repository: {selected_repo['name']}")
+
+repository_freshness = render_repository_health(
+    selected_repo
+)
 
 st.divider()
 
@@ -354,6 +367,16 @@ with tab1:
                         "**Location:**",
                         f"{row['path']}:{row['start_line']}-"
                         f"{row['end_line']}"
+                    )
+
+                    render_reference_freshness(
+                        db_path,
+                        repo_path,
+                        [
+                            f"{row['path']}:"
+                            f"{row['start_line']}-"
+                            f"{row['end_line']}"
+                        ]
                     )
 
                     st.write("**Signature:**", row["signature"])
@@ -738,6 +761,7 @@ with tab5:
         selected_id,
         str(db_path),
         index_version,
+        repository_freshness["status"],
         symbol.strip(),
         explanation_mode,
         consent
@@ -756,9 +780,19 @@ with tab5:
             explanation_context
         )
 
+    if use_ai and repository_freshness["status"] != "current":
+
+        st.warning(
+            "AI generation requires a verified current index. "
+            "Refresh the repository first."
+        )
+
     generate_clicked = st.button(
         "Generate Explanation",
-        disabled=use_ai and not consent,
+        disabled=use_ai and (
+            not consent
+            or repository_freshness["status"] != "current"
+        ),
         key="generate_code_explanation"
     )
 
@@ -986,6 +1020,33 @@ with tab5:
     if result is not None:
 
         st.subheader("Local Source-Based Explanation")
+
+        references = [
+            f"{result['file']}:"
+            f"{result['start_line']}-"
+            f"{result['end_line']}"
+        ]
+
+        for callee in result["callees"]:
+
+            if callee.get("citation"):
+                references.append(callee["citation"])
+
+            if callee.get("definition_citation"):
+                references.append(
+                    callee["definition_citation"]
+                )
+
+        for caller in result["callers"]:
+
+            if caller.get("citation"):
+                references.append(caller["citation"])
+
+        render_reference_freshness(
+            db_path,
+            repo_path,
+            list(dict.fromkeys(references))
+        )
 
         st.success(
             f"Explanation: {result['symbol']}"

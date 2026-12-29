@@ -471,3 +471,197 @@ during the final backend regression test.
   after a Google Colab runtime reset.
 - Automated backend tests do not establish complete
   browser compatibility or full code coverage.
+
+---
+
+## Phase 5 — Incremental Indexing and Robustness
+
+### Overview
+
+CodeMap supports incremental repository indexing using SHA-256
+file fingerprints. Instead of rebuilding the entire index after
+every source change, the incremental indexing engine identifies
+added, modified, deleted and unchanged Python files.
+
+Unchanged files retain their indexed symbols and embeddings,
+reducing unnecessary processing and embedding generation.
+
+### Implemented Features
+
+- SHA-256 file hashing and metadata tracking.
+- Content-based repository change detection.
+- Incremental insertion and removal of indexed files.
+- Reuse of unchanged symbols and embeddings.
+- Automatic rebuilding of incompatible legacy indexes.
+- Temporary database construction and atomic replacement.
+- Database integrity and foreign key validation.
+- Repository revision and Git commit tracking.
+- Source freshness and citation range validation.
+- Repository health information in the Streamlit interface.
+- Automated regression and robustness testing.
+
+### Incremental Indexing Architecture
+
+    Repository Source Files
+              |
+              v
+    File Metadata and SHA-256 Hashing
+              |
+              v
+    Repository Change Detection
+              |
+              v
+    Full / Incremental / Unchanged
+              |
+              v
+    Symbol and Call Edge Updates
+              |
+              v
+    Embedding Generation and Reuse
+              |
+              v
+    Database Integrity Validation
+              |
+              v
+    Repository Revision Tracking
+              |
+              v
+    Updated Search and Navigation Index
+
+### Indexing Modes
+
+| Mode | Description |
+|---|---|
+| Full | Builds a new index or rebuilds an incompatible index |
+| Incremental | Updates added, modified and deleted files |
+| Unchanged | Preserves the existing index without regenerating embeddings |
+
+### Repository Health
+
+The Streamlit repository health interface displays:
+
+- Indexing mode and execution duration.
+- Added, modified, deleted and unchanged files.
+- Number of reindexed files.
+- Number of generated embeddings.
+- File reuse percentage.
+- Repository content fingerprint.
+- Git commit, branch and working tree information.
+- Embedding model information.
+- Source freshness status.
+
+Users can refresh a repository when source changes are detected.
+
+AI explanation generation is restricted when the index is
+identified as outdated.
+
+### Performance Evaluation
+
+Performance was evaluated using the Requests and Flask
+Python repositories in Google Colab.
+
+| Repository | Python files | Symbols | Call edges |
+|---|---:|---:|---:|
+| Requests | 37 | 807 | 2634 |
+| Flask | 83 | 1622 | 3774 |
+
+#### Median Indexing Duration
+
+| Operation | Requests | Flask |
+|---|---:|---:|
+| Full indexing | 134.1231 s | 225.0979 s |
+| Unchanged refresh | 0.2422 s | 0.2280 s |
+| File addition | 0.1725 s | 0.2160 s |
+| File modification | 0.1632 s | 0.2314 s |
+| File deletion | 0.1591 s | 0.2262 s |
+
+#### Median Search Latency
+
+| Search mode | Requests | Flask |
+|---|---:|---:|
+| Lexical | 0.717 ms | 0.779 ms |
+| Semantic | 33.564 ms | 48.823 ms |
+| Hybrid | 35.128 ms | 49.614 ms |
+
+The benchmark evaluation includes 206 measured operations:
+
+- 6 full indexing runs.
+- 20 unchanged indexing runs.
+- 30 incremental indexing runs.
+- 150 search latency measurements.
+
+Detailed benchmark results are available in:
+
+[Performance Evaluation Report](docs/benchmarks/PERFORMANCE_REPORT.md)
+
+The benchmark directory also contains raw measurements,
+summary tables, metadata and six performance charts.
+
+![Indexing Performance](docs/benchmarks/charts/01_indexing_duration.png)
+
+![Indexing Speedup](docs/benchmarks/charts/02_indexing_speedup.png)
+
+![Search Latency](docs/benchmarks/charts/05_search_latency.png)
+
+### Automated Testing
+
+Phase 5 introduced 166 additional automated tests.
+
+| Test module | Tests passed |
+|---|---:|
+| Previous regression tests | 114 |
+| File metadata | 18 |
+| Change detection | 14 |
+| Metadata storage | 20 |
+| Index operations | 20 |
+| Incremental indexing | 20 |
+| Revision tracking | 23 |
+| Source freshness | 31 |
+| Repository manager integration | 20 |
+| **Total** | **280** |
+
+Final regression verification:
+
+    python -m pytest -q
+
+Observed result:
+
+    280 passed in 27.11s
+
+All tests passed in the tested Google Colab environment.
+
+### Known Limitations
+
+- Incremental indexing currently focuses on Python source files.
+- File renaming is handled as deletion followed by addition.
+- Unchanged refreshes still require repository scanning and
+  database validation.
+- Static call relationships may be ambiguous or incomplete.
+- Repository fingerprints cover indexed Python files rather
+  than every repository artifact.
+- Source freshness validation does not establish factual
+  correctness of AI-generated explanations.
+- Historical saved investigations do not yet retain complete
+  revision-specific citation snapshots.
+- Git operations require further security hardening before
+  processing arbitrary untrusted repositories.
+- Performance measurements are environment-dependent and
+  incremental benchmarks use small synthetic file changes.
+- Full and incremental benchmark batches were not performed
+  under completely identical conditions.
+- A standalone reproducible benchmark runner remains pending.
+- Automated test success does not imply complete code coverage
+  or production-grade security.
+- The repository manager and Streamlit interface use the
+  incremental engine; the original CLI indexing workflow
+  has not yet been migrated.
+
+### Future Improvements
+
+- Historical citation snapshots and revision-aware validation.
+- Additional Git and repository security controls.
+- Standalone benchmark automation.
+- Large repository and concurrent update stress testing.
+- Retrieval accuracy evaluation across unseen repositories.
+- Recall@K, MRR and citation quality measurements.
+- Independent usability evaluation.

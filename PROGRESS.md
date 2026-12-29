@@ -347,3 +347,231 @@ Planned work:
 - Source reference freshness validation.
 - Indexing performance measurements.
 - Robustness and failure recovery testing.
+
+---
+
+## 2026-12-29 — Phase 5: Incremental Indexing and Robustness
+
+### Objective
+
+Improve CodeMap's indexing efficiency, repository revision
+tracking, source freshness validation and system reliability.
+
+### Completed Development Activities
+
+- [x] Existing indexing architecture inspection.
+- [x] SHA-256 file hashing and metadata collection.
+- [x] Added, modified, deleted and unchanged file detection.
+- [x] Persistent file metadata storage.
+- [x] Incremental symbol and call edge operations.
+- [x] Incremental indexing engine.
+- [x] Legacy index compatibility.
+- [x] Embedding reuse and regeneration.
+- [x] Repository revision tracking.
+- [x] Source freshness and citation validation.
+- [x] Repository manager integration.
+- [x] Streamlit repository health interface.
+- [x] Performance benchmarking.
+- [x] Benchmark visualization and evidence export.
+- [x] Automated robustness testing.
+- [x] Complete regression verification.
+- [x] README documentation.
+- [ ] Final security review and GitHub publication.
+
+### Implementation Modules
+
+| Module | Responsibility |
+|---|---|
+| file_metadata.py | File hashing and metadata collection |
+| change_detector.py | Repository change detection |
+| metadata_store.py | Persistent indexing metadata |
+| index_operations.py | Incremental database operations |
+| incremental_indexer.py | Incremental indexing orchestration |
+| revision_tracker.py | Git and content revision tracking |
+| source_freshness.py | Source and citation freshness validation |
+| repository_health_ui.py | Repository health visualization |
+
+Existing modules updated:
+
+- app.py
+- codemap/repository_manager.py
+
+### Live Functional Verification
+
+The incremental indexing workflow was tested using
+the Requests and Flask repositories.
+
+Verified functionality includes:
+
+- Initial full repository indexing.
+- Unchanged repository refresh.
+- Incremental file addition.
+- Incremental file modification.
+- Incremental file deletion.
+- Detection of outdated source references.
+- Restoration of source freshness after refresh.
+- Restriction of AI generation when source is outdated.
+- Preservation of unchanged embeddings.
+- Removal of stale indexed symbols.
+- Recovery after invalid Python syntax.
+
+### Performance Benchmark Results
+
+| Repository | Files | Symbols | Call edges | Index size |
+|---|---:|---:|---:|---:|
+| Requests | 37 | 807 | 2634 | 3.76 MiB |
+| Flask | 83 | 1622 | 3774 | 6.24 MiB |
+
+#### Median Indexing Duration
+
+| Operation | Requests | Flask |
+|---|---:|---:|
+| Full indexing | 134.1231 s | 225.0979 s |
+| Unchanged refresh | 0.2422 s | 0.2280 s |
+| File addition | 0.1725 s | 0.2160 s |
+| File modification | 0.1632 s | 0.2314 s |
+| File deletion | 0.1591 s | 0.2262 s |
+
+#### Observed Median Speedup
+
+| Operation | Requests | Flask |
+|---|---:|---:|
+| Unchanged refresh | 553.77x | 987.27x |
+| File addition | 777.53x | 1042.12x |
+| File modification | 821.83x | 972.77x |
+| File deletion | 843.01x | 995.13x |
+
+These speedups describe the measured benchmark workloads.
+They are not general performance guarantees.
+
+#### Median Search Latency
+
+| Search mode | Requests | Flask |
+|---|---:|---:|
+| Lexical | 0.717 ms | 0.779 ms |
+| Semantic | 33.564 ms | 48.823 ms |
+| Hybrid | 35.128 ms | 49.614 ms |
+
+### Benchmark Evidence
+
+A total of 206 performance measurements were recorded:
+
+- Full indexing: 6 runs.
+- Unchanged refresh: 20 runs.
+- Incremental indexing: 30 runs.
+- Search latency: 150 runs.
+
+Benchmark artifacts:
+
+- 9 CSV files.
+- 6 performance charts.
+- 1 performance evaluation report.
+- 1 benchmark metadata file.
+
+Location:
+
+    docs/benchmarks/
+
+Report:
+
+[Performance Evaluation](docs/benchmarks/PERFORMANCE_REPORT.md)
+
+### Automated Testing Results
+
+| Test category | Passed |
+|---|---:|
+| Existing regression tests | 114 |
+| File metadata | 18 |
+| Change detection | 14 |
+| Metadata storage | 20 |
+| Index operations | 20 |
+| Incremental indexing | 20 |
+| Revision tracking | 23 |
+| Source freshness | 31 |
+| Repository manager integration | 20 |
+| Total | 280 |
+
+Phase 5 added 166 automated tests.
+
+Final combined regression result:
+
+    280 passed in 27.11s
+    Return code: 0
+    All tests passed: True
+
+Total subprocess execution time: 31.98 seconds.
+
+All tests passed in the tested Google Colab environment.
+
+### Technical Decisions
+
+- SHA-256 content hashes are used instead of relying
+  exclusively on file modification timestamps.
+- Incompatible legacy indexes are rebuilt rather than
+  assigning current hashes to potentially outdated data.
+- File renames are represented as deletion and addition.
+- Unchanged embeddings are reused.
+- Temporary databases and atomic replacement protect the
+  existing index during indexing failures.
+- Fresh Python subprocesses are used for regression
+  verification to avoid stale Colab module imports.
+- Benchmark measurements and raw evidence are retained
+  alongside the implementation.
+
+### Known Limitations and Outstanding Work
+
+- Historical saved investigations require revision-specific
+  citation snapshots.
+- Git operations require further security hardening.
+- The original CLI indexing workflow still requires
+  incremental indexing integration.
+- Standalone benchmark automation remains pending.
+- Benchmark workloads use two repositories and small
+  synthetic source changes.
+- Full and incremental benchmark conditions were not
+  completely identical.
+- Static dependency resolution remains approximate.
+- Source freshness validation does not establish semantic
+  correctness of AI explanations.
+- Passing tests does not establish complete security
+  or full code coverage.
+- Large repository and concurrency stress testing
+  remain outstanding.
+
+### Git Publication Status
+
+Phase 3 and Phase 4 changes have previously been committed
+and pushed to the feature/ui-development branch.
+
+Phase 5 implementation, testing and benchmark evidence
+are complete locally.
+
+Final pre-commit security and file review completed.
+
+- Total files reviewed: 37.
+- Text files scanned: 31.
+- Python syntax checks: 18.
+- JSON validation checks: 1.
+- Benchmark artifacts verified: 17.
+- Issues detected: 0.
+- Private workspace files excluded by Git.
+- Security and file review passed: True.
+
+The review is heuristic and does not establish complete
+security or production readiness.
+
+Phase 5 commit and remote publication remain pending.
+
+### Next Phase: Comprehensive Evaluation
+
+Planned activities:
+
+- Evaluate retrieval across multiple unseen repositories.
+- Prepare at least 60 evaluation queries.
+- Establish independently reviewed relevance labels.
+- Measure Recall@K and Mean Reciprocal Rank.
+- Compare lexical, semantic and hybrid retrieval.
+- Evaluate citation validity and explanation quality.
+- Analyze retrieval failures and performance trade-offs.
+- Evaluate end-to-end user journeys.
+- Conduct independent usability evaluation where feasible.

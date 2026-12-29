@@ -1,0 +1,7 @@
+repository,run,mode,duration_seconds,files,symbols,edges,reindexed_files,new_embeddings,database_size_mb
+Requests,1,full,138.9919,37,807,2634,37,807,3.7578125
+Requests,2,full,134.1231,37,807,2634,37,807,3.7578125
+Requests,3,full,132.9091,37,807,2634,37,807,3.7578125
+Flask,1,full,225.2746,83,1622,3774,83,1622,6.23828125
+Flask,2,full,223.4931,83,1622,3774,83,1622,6.23828125
+Flask,3,full,225.0979,83,1622,3774,83,1622,6.23828125
