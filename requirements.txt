@@ -5,3 +5,4 @@ fastembed>=0.3.0
 pytest>=8.0.0
 
 streamlit>=1.30.0
+filelock

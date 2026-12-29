@@ -7,3 +7,4 @@ __pycache__/
 dbs/
 repos/
 eval/results_*.json
+.codemap_workspace/

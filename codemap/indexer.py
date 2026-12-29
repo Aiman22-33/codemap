@@ -1,4 +1,6 @@
 import ast
+import os
+import tempfile
 from pathlib import Path
 
 from .db import connect
@@ -131,14 +133,10 @@ class Extractor(ast.NodeVisitor):
         self.stack.pop()
 
 
-def index_repo(root, db_path=".codemap.db", embed=True):
+def _build_index(root, db_path=".codemap.db", embed=True):
     root = Path(root).resolve()
     if not root.exists():
         raise FileNotFoundError(f"Repository not found: {root}")
-
-    dbp = Path(db_path)
-    if dbp.exists():
-        dbp.unlink()
 
     conn = connect(db_path)
     n_files = n_symbols = n_edges = 0
@@ -205,7 +203,59 @@ def index_repo(root, db_path=".codemap.db", embed=True):
             )
             conn.commit()
         except Exception as exc:
-            print(f"[warn] Skipping embeddings: {exc}")
+            conn.close()
+            raise RuntimeError(f"Embedding failed: {exc}") from exc
 
     conn.close()
     return {"files": n_files, "symbols": n_symbols, "edges": n_edges}
+
+
+def index_repo(root, db_path=".codemap.db", embed=True):
+    """Build a new index before replacing the existing database."""
+
+    root = Path(root).resolve()
+
+    if not root.is_dir():
+        raise FileNotFoundError(f"Repository not found: {root}")
+
+    target = Path(db_path).resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(
+        prefix=".codemap_build_",
+        dir=target.parent
+    ) as temp_dir:
+
+        temp_db = Path(temp_dir) / "index.db"
+
+        stats = _build_index(root, str(temp_db), embed=embed)
+
+        if stats["files"] == 0:
+            raise ValueError("No valid Python files found.")
+
+        conn = connect(str(temp_db))
+
+        try:
+            integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+
+            if integrity != "ok":
+                raise RuntimeError("Database integrity check failed.")
+
+            if embed:
+                missing = conn.execute(
+                    "SELECT COUNT(*) FROM symbols WHERE embedding IS NULL"
+                ).fetchone()[0]
+
+                if missing:
+                    raise RuntimeError("Some embeddings are missing.")
+
+        finally:
+            conn.close()
+
+        for suffix in ("-wal", "-shm", "-journal"):
+            if Path(str(target) + suffix).exists():
+                raise RuntimeError("Target database has active SQLite sidecar files.")
+
+        os.replace(temp_db, target)
+
+    return stats

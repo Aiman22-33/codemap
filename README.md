@@ -341,3 +341,49 @@ eval/
 - **Static corpus, full re-index**: incremental indexing on changed files is future work.
 - **Test-heavy corpora bias lexical/hybrid**: ranking could boost non-test source files or use query-adaptive fusion weights.
 - No MCP / editor integration yet; CLI is the current interface.
+
+
+## Streamlit Interface and Repository Management
+
+CodeMap provides an interactive Streamlit interface
+for exploring Python repositories.
+
+### Launch the application
+
+    pip install -r requirements.txt
+    streamlit run app.py
+
+### Supported features
+
+- Register and index multiple Python repositories.
+- Switch between independently indexed repositories.
+- Lexical, semantic and hybrid search.
+- Filter by file path and symbol type.
+- Display repository indexing statistics.
+- Inspect functions, classes and source references.
+- Find probable function usages and callers.
+- Perform transitive impact analysis.
+- Refresh indexes after source changes.
+- Remove indexes without deleting source code.
+- Protect existing indexes during failed indexing.
+- Serialize repository modifications using file locking.
+
+### Repository management validation
+
+The interface was manually tested using Requests,
+Flask and a temporary Calculator repository.
+
+Automated testing includes 12 passing tests covering
+core functionality and repository management.
+
+### Run automated tests
+
+    python -m pytest -v
+
+### Current limitations
+
+- Repository refresh performs full re-indexing.
+- Incremental indexing is not yet implemented.
+- Call relationships are approximate and name-based.
+- Registry concurrency testing is limited.
+- The workspace is stored locally.
