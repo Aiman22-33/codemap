@@ -1,0 +1,217 @@
+id,repository,category,query,mode,targets,returned,first_rank,latency_ms,Hit@1,Recall@1,Hit@5,Recall@5,Hit@10,Recall@10,RR@10
+C18,click,architecture,How are chained subcommands resolved and executed?,lexical,2,10,6,0.9975880002457416,0,0.0,0,0.0,1,0.5,0.16666666666666666
+C18,click,architecture,How are chained subcommands resolved and executed?,semantic,2,10,,72.57232299980387,0,0.0,0,0.0,0,0.0,0
+C18,click,architecture,How are chained subcommands resolved and executed?,hybrid,2,10,4,75.24540900021748,0,0.0,1,0.5,1,0.5,0.25
+C13,click,implementation,How are default values and environment variables prioritized?,semantic,1,10,,68.72377700028665,0,0.0,0,0.0,0,0.0,0
+C13,click,implementation,How are default values and environment variables prioritized?,hybrid,1,10,7,73.64841399976285,0,0.0,0,0.0,1,1.0,0.14285714285714285
+C13,click,implementation,How are default values and environment variables prioritized?,lexical,1,10,,2.5726180001584,0,0.0,0,0.0,0,0.0,0
+C16,click,architecture,How does Click execute a command callback?,hybrid,2,10,1,73.02867000043989,1,0.5,1,0.5,1,0.5,1.0
+C16,click,architecture,How does Click execute a command callback?,lexical,2,10,8,7.719110999914847,0,0.0,0,0.0,1,0.5,0.125
+C16,click,architecture,How does Click execute a command callback?,semantic,2,10,2,72.11113199991814,0,0.0,1,0.5,1,0.5,0.5
+C08,click,functionality,How are input values checked against permitted choices?,lexical,3,10,3,2.2203050002644886,0,0.0,1,0.3333333333333333,1,0.3333333333333333,0.3333333333333333
+C08,click,functionality,How are input values checked against permitted choices?,semantic,3,10,,81.78245099998094,0,0.0,0,0.0,0,0.0,0
+C08,click,functionality,How are input values checked against permitted choices?,hybrid,3,10,8,67.56472400002167,0,0.0,0,0.0,1,0.3333333333333333,0.125
+C01,click,exact_identifier,Find Group.add_command.,semantic,1,10,2,61.24368599967056,0,0.0,1,1.0,1,1.0,0.5
+C01,click,exact_identifier,Find Group.add_command.,hybrid,1,10,1,67.922881999948,1,1.0,1,1.0,1,1.0,1.0
+C01,click,exact_identifier,Find Group.add_command.,lexical,1,10,1,5.101922999983799,1,1.0,1,1.0,1,1.0,1.0
+C12,click,implementation,Where is parameter type conversion implemented?,hybrid,1,10,4,66.18789100002687,0,0.0,1,1.0,1,1.0,0.25
+C12,click,implementation,Where is parameter type conversion implemented?,lexical,1,10,2,3.10261000004175,0,0.0,1,1.0,1,1.0,0.5
+C12,click,implementation,Where is parameter type conversion implemented?,semantic,1,10,,63.513487000363966,0,0.0,0,0.0,0,0.0,0
+C19,click,architecture,How does Click validate and confirm non-boolean option values collected through interactive prompts?,lexical,3,10,2,8.143441999891365,0,0.0,1,0.3333333333333333,1,0.3333333333333333,0.5
+C19,click,architecture,How does Click validate and confirm non-boolean option values collected through interactive prompts?,semantic,3,10,4,81.08230800007732,0,0.0,1,0.3333333333333333,1,0.3333333333333333,0.25
+C19,click,architecture,How does Click validate and confirm non-boolean option values collected through interactive prompts?,hybrid,3,10,1,88.69372400022257,1,0.3333333333333333,1,0.3333333333333333,1,0.3333333333333333,1.0
+C02,click,exact_identifier,Locate Command.format_help.,semantic,1,10,2,67.52789300026052,0,0.0,1,1.0,1,1.0,0.5
+C02,click,exact_identifier,Locate Command.format_help.,hybrid,1,10,1,92.95843300014894,1,1.0,1,1.0,1,1.0,1.0
+C02,click,exact_identifier,Locate Command.format_help.,lexical,1,10,1,4.941113000313635,1,1.0,1,1.0,1,1.0,1.0
+C09,click,functionality,How does Click validate filesystem paths?,hybrid,1,10,,73.43267800024478,0,0.0,0,0.0,0,0.0,0
+C09,click,functionality,How does Click validate filesystem paths?,lexical,1,10,,6.635016000018368,0,0.0,0,0.0,0,0.0,0
+C09,click,functionality,How does Click validate filesystem paths?,semantic,1,10,,76.82139400003507,0,0.0,0,0.0,0,0.0,0
+C04,click,exact_identifier,Locate Context.call_on_close.,lexical,1,10,2,2.546384999732254,0,0.0,1,1.0,1,1.0,0.5
+C04,click,exact_identifier,Locate Context.call_on_close.,semantic,1,10,2,83.9409870000054,0,0.0,1,1.0,1,1.0,0.5
+C04,click,exact_identifier,Locate Context.call_on_close.,hybrid,1,10,2,90.1901409997663,0,0.0,1,1.0,1,1.0,0.5
+C21,click,error_handling,How does Click handle unknown subcommands?,semantic,2,10,,77.90676399963559,0,0.0,0,0.0,0,0.0,0
+C21,click,error_handling,How does Click handle unknown subcommands?,hybrid,2,10,,73.84802700016735,0,0.0,0,0.0,0,0.0,0
+C21,click,error_handling,How does Click handle unknown subcommands?,lexical,2,10,,6.802404000154638,0,0.0,0,0.0,0,0.0,0
+C23,click,error_handling,How are usage errors displayed to users?,hybrid,1,10,3,68.21043600029952,0,0.0,1,1.0,1,1.0,0.3333333333333333
+C23,click,error_handling,How are usage errors displayed to users?,lexical,1,10,,1.1605190002228483,0,0.0,0,0.0,0,0.0,0
+C23,click,error_handling,How are usage errors displayed to users?,semantic,1,10,1,63.7787330001629,1,1.0,1,1.0,1,1.0,1.0
+C15,click,architecture,How does argument parsing work from token scanning to positional assignment?,lexical,3,10,8,2.432467999824439,0,0.0,0,0.0,1,0.3333333333333333,0.125
+C15,click,architecture,How does argument parsing work from token scanning to positional assignment?,semantic,3,10,1,75.85997100022723,1,0.3333333333333333,1,1.0,1,1.0,1.0
+C15,click,architecture,How does argument parsing work from token scanning to positional assignment?,hybrid,3,10,2,76.2083149998034,0,0.0,1,0.6666666666666666,1,0.6666666666666666,0.5
+C03,click,exact_identifier,Find Choice.normalize_choice.,semantic,1,10,2,64.36874800010628,0,0.0,1,1.0,1,1.0,0.5
+C03,click,exact_identifier,Find Choice.normalize_choice.,hybrid,1,10,1,71.5540430001056,1,1.0,1,1.0,1,1.0,1.0
+C03,click,exact_identifier,Find Choice.normalize_choice.,lexical,1,10,1,1.0155640002267319,1,1.0,1,1.0,1,1.0,1.0
+C14,click,implementation,How is an option decorator attached to a command?,hybrid,2,10,5,75.50083199976143,0,0.0,1,0.5,1,0.5,0.2
+C14,click,implementation,How is an option decorator attached to a command?,lexical,2,10,,5.067443999905663,0,0.0,0,0.0,0,0.0,0
+C14,click,implementation,How is an option decorator attached to a command?,semantic,2,10,1,70.59146600022359,1,0.5,1,0.5,1,0.5,1.0
+C24,click,error_handling,How are invalid UUID inputs handled?,lexical,1,10,3,1.0176609998779895,0,0.0,1,1.0,1,1.0,0.3333333333333333
+C24,click,error_handling,How are invalid UUID inputs handled?,semantic,1,10,2,81.13150300005145,0,0.0,1,1.0,1,1.0,0.5
+C24,click,error_handling,How are invalid UUID inputs handled?,hybrid,1,10,1,68.03199099977064,1,1.0,1,1.0,1,1.0,1.0
+C17,click,architecture,How are shell completion candidates generated?,semantic,3,10,5,100.1682860000983,0,0.0,1,0.3333333333333333,1,0.3333333333333333,0.2
+C17,click,architecture,How are shell completion candidates generated?,hybrid,3,10,,98.72439600030702,0,0.0,0,0.0,0,0.0,0
+C17,click,architecture,How are shell completion candidates generated?,lexical,3,10,,1.110874000005424,0,0.0,0,0.0,0,0.0,0
+C22,click,error_handling,How are invalid numeric ranges rejected or clamped?,hybrid,1,10,,129.85402699996484,0,0.0,0,0.0,0,0.0,0
+C22,click,error_handling,How are invalid numeric ranges rejected or clamped?,lexical,1,10,,1.0223580002275412,0,0.0,0,0.0,0,0.0,0
+C22,click,error_handling,How are invalid numeric ranges rejected or clamped?,semantic,1,10,,67.14533999956984,0,0.0,0,0.0,0,0.0,0
+C05,click,functionality,How are subcommands registered?,lexical,1,10,,0.9080619997803296,0,0.0,0,0.0,0,0.0,0
+C05,click,functionality,How are subcommands registered?,semantic,1,10,6,81.68961299998045,0,0.0,0,0.0,1,1.0,0.16666666666666666
+C05,click,functionality,How are subcommands registered?,hybrid,1,10,,87.2036929999922,0,0.0,0,0.0,0,0.0,0
+C20,click,error_handling,What happens when a required parameter is missing?,semantic,3,10,5,80.23702400032562,0,0.0,1,0.3333333333333333,1,0.3333333333333333,0.2
+C20,click,error_handling,What happens when a required parameter is missing?,hybrid,3,10,6,73.43801600018196,0,0.0,0,0.0,1,0.6666666666666666,0.16666666666666666
+C20,click,error_handling,What happens when a required parameter is missing?,lexical,3,10,7,2.6888759998655587,0,0.0,0,0.0,1,0.3333333333333333,0.14285714285714285
+C06,click,functionality,How are subcommands resolved from user input?,hybrid,2,10,,86.96379299999535,0,0.0,0,0.0,0,0.0,0
+C06,click,functionality,How are subcommands resolved from user input?,lexical,2,10,,1.6487299999425886,0,0.0,0,0.0,0,0.0,0
+C06,click,functionality,How are subcommands resolved from user input?,semantic,2,10,,72.5331680000636,0,0.0,0,0.0,0,0.0,0
+C07,click,functionality,How does Click ask users for missing option values?,lexical,2,10,,11.481496000214975,0,0.0,0,0.0,0,0.0,0
+C07,click,functionality,How does Click ask users for missing option values?,semantic,2,10,5,80.08916500011765,0,0.0,1,0.5,1,0.5,0.2
+C07,click,functionality,How does Click ask users for missing option values?,hybrid,2,10,,98.55219100018076,0,0.0,0,0.0,0,0.0,0
+C11,click,implementation,Where are positional arguments assigned?,semantic,1,10,1,143.54118400024163,1,1.0,1,1.0,1,1.0,1.0
+C11,click,implementation,Where are positional arguments assigned?,hybrid,1,10,3,152.49304999997548,0,0.0,1,1.0,1,1.0,0.3333333333333333
+C11,click,implementation,Where are positional arguments assigned?,lexical,1,10,,1.1331280002195854,0,0.0,0,0.0,0,0.0,0
+C10,click,implementation,Where are command-line tokens scanned?,hybrid,1,10,1,70.87804100001449,1,1.0,1,1.0,1,1.0,1.0
+C10,click,implementation,Where are command-line tokens scanned?,lexical,1,10,4,4.633400000329857,0,0.0,1,1.0,1,1.0,0.25
+C10,click,implementation,Where are command-line tokens scanned?,semantic,1,10,1,67.59388499995111,1,1.0,1,1.0,1,1.0,1.0
+H24,httpx,error_handling,How does HTTPX prevent a generator-backed request stream from being consumed twice?,lexical,2,10,,5.43264599991744,0,0.0,0,0.0,0,0.0,0
+H24,httpx,error_handling,How does HTTPX prevent a generator-backed request stream from being consumed twice?,semantic,2,10,10,56.88297699998657,0,0.0,0,0.0,1,0.5,0.1
+H24,httpx,error_handling,How does HTTPX prevent a generator-backed request stream from being consumed twice?,hybrid,2,10,1,63.65600900016943,1,0.5,1,0.5,1,0.5,1.0
+H11,httpx,implementation,Where are default and request-specific headers combined?,semantic,1,10,,50.52487300008579,0,0.0,0,0.0,0,0.0,0
+H11,httpx,implementation,Where are default and request-specific headers combined?,hybrid,1,10,,72.01130600014949,0,0.0,0,0.0,0,0.0,0
+H11,httpx,implementation,Where are default and request-specific headers combined?,lexical,1,10,,3.962537000006705,0,0.0,0,0.0,0,0.0,0
+H09,httpx,functionality,How are compressed gzip responses decoded?,hybrid,1,10,,56.58110900003521,0,0.0,0,0.0,0,0.0,0
+H09,httpx,functionality,How are compressed gzip responses decoded?,lexical,1,10,,0.8050759997786372,0,0.0,0,0.0,0,0.0,0
+H09,httpx,functionality,How are compressed gzip responses decoded?,semantic,1,10,3,55.60019499989721,0,0.0,1,1.0,1,1.0,0.3333333333333333
+H04,httpx,exact_identifier,Find Timeout.as_dict.,lexical,1,10,1,1.4349519997267635,1,1.0,1,1.0,1,1.0,1.0
+H04,httpx,exact_identifier,Find Timeout.as_dict.,semantic,1,10,1,57.29953099989871,1,1.0,1,1.0,1,1.0,1.0
+H04,httpx,exact_identifier,Find Timeout.as_dict.,hybrid,1,10,1,80.07090499995684,1,1.0,1,1.0,1,1.0,1.0
+H17,httpx,architecture,How are asynchronous HTTP requests dispatched?,semantic,5,10,2,99.34148199999981,0,0.0,1,0.4,1,0.6,0.5
+H17,httpx,architecture,How are asynchronous HTTP requests dispatched?,hybrid,5,10,5,104.1730209999514,0,0.0,1,0.2,1,0.4,0.2
+H17,httpx,architecture,How are asynchronous HTTP requests dispatched?,lexical,5,10,,1.7955600001187122,0,0.0,0,0.0,0,0.0,0
+H10,httpx,implementation,Where are relative request URLs merged with the base URL?,hybrid,1,10,2,59.671569999864005,0,0.0,1,1.0,1,1.0,0.5
+H10,httpx,implementation,Where are relative request URLs merged with the base URL?,lexical,1,10,6,4.3962769996142015,0,0.0,0,0.0,1,1.0,0.16666666666666666
+H10,httpx,implementation,Where are relative request URLs merged with the base URL?,semantic,1,10,1,67.53531499998644,1,1.0,1,1.0,1,1.0,1.0
+H22,httpx,error_handling,What happens when response content is accessed before being read?,lexical,2,10,9,4.2996600000151375,0,0.0,0,0.0,1,0.5,0.1111111111111111
+H22,httpx,error_handling,What happens when response content is accessed before being read?,semantic,2,10,3,50.712173000192706,0,0.0,1,1.0,1,1.0,0.3333333333333333
+H22,httpx,error_handling,What happens when response content is accessed before being read?,hybrid,2,10,2,103.01137199985533,0,0.0,1,0.5,1,0.5,0.5
+H15,httpx,architecture,How does a synchronous request travel from the client to the HTTP transport?,semantic,5,10,1,104.33289000002333,1,0.2,1,0.4,1,0.4,1.0
+H15,httpx,architecture,How does a synchronous request travel from the client to the HTTP transport?,hybrid,5,10,1,67.31300499995996,1,0.2,1,0.2,1,0.4,1.0
+H15,httpx,architecture,How does a synchronous request travel from the client to the HTTP transport?,lexical,5,10,8,4.315371000302548,0,0.0,0,0.0,1,0.2,0.125
+H13,httpx,implementation,Where are environment proxy settings retrieved?,hybrid,1,10,2,45.24157300011211,0,0.0,1,1.0,1,1.0,0.5
+H13,httpx,implementation,Where are environment proxy settings retrieved?,lexical,1,10,3,0.9779500001059205,0,0.0,1,1.0,1,1.0,0.3333333333333333
+H13,httpx,implementation,Where are environment proxy settings retrieved?,semantic,1,10,1,101.2781519998498,1,1.0,1,1.0,1,1.0,1.0
+H20,httpx,error_handling,How does the synchronous HTTPX client handle excessive redirects?,lexical,2,10,,10.871452999708708,0,0.0,0,0.0,0,0.0,0
+H20,httpx,error_handling,How does the synchronous HTTPX client handle excessive redirects?,semantic,2,10,4,144.58065700000589,0,0.0,1,0.5,1,0.5,0.25
+H20,httpx,error_handling,How does the synchronous HTTPX client handle excessive redirects?,hybrid,2,10,,133.35496100035016,0,0.0,0,0.0,0,0.0,0
+H21,httpx,error_handling,How are lower-level transport exceptions converted into HTTPX exceptions?,semantic,2,10,4,113.04840299999341,0,0.0,1,1.0,1,1.0,0.25
+H21,httpx,error_handling,How are lower-level transport exceptions converted into HTTPX exceptions?,hybrid,2,10,,123.5374889997729,0,0.0,0,0.0,0,0.0,0
+H21,httpx,error_handling,How are lower-level transport exceptions converted into HTTPX exceptions?,lexical,2,10,,10.908677000315947,0,0.0,0,0.0,0,0.0,0
+H06,httpx,functionality,How are basic authentication headers generated?,hybrid,1,10,5,107.61349099993822,0,0.0,1,1.0,1,1.0,0.2
+H06,httpx,functionality,How are basic authentication headers generated?,lexical,1,10,,4.472489999898244,0,0.0,0,0.0,0,0.0,0
+H06,httpx,functionality,How are basic authentication headers generated?,semantic,1,10,1,92.95777199986333,1,1.0,1,1.0,1,1.0,1.0
+H19,httpx,architecture,How are streamed response bytes converted into text during synchronous iteration?,lexical,3,10,,10.944107999875996,0,0.0,0,0.0,0,0.0,0
+H19,httpx,architecture,How are streamed response bytes converted into text during synchronous iteration?,semantic,3,10,,141.56324700024925,0,0.0,0,0.0,0,0.0,0
+H19,httpx,architecture,How are streamed response bytes converted into text during synchronous iteration?,hybrid,3,10,,87.6706680001007,0,0.0,0,0.0,0,0.0,0
+H08,httpx,functionality,How is JSON request content encoded?,semantic,1,10,3,93.98339900008068,0,0.0,1,1.0,1,1.0,0.3333333333333333
+H08,httpx,functionality,How is JSON request content encoded?,hybrid,1,10,8,101.56428499976755,0,0.0,0,0.0,1,1.0,0.125
+H08,httpx,functionality,How is JSON request content encoded?,lexical,1,10,,7.944173000396404,0,0.0,0,0.0,0,0.0,0
+H16,httpx,architecture,How does the synchronous HTTPX client follow redirects and construct subsequent requests?,hybrid,2,10,,142.78979400023672,0,0.0,0,0.0,0,0.0,0
+H16,httpx,architecture,How does the synchronous HTTPX client follow redirects and construct subsequent requests?,lexical,2,10,,9.755495000263181,0,0.0,0,0.0,0,0.0,0
+H16,httpx,architecture,How does the synchronous HTTPX client follow redirects and construct subsequent requests?,semantic,2,10,,129.23051799998575,0,0.0,0,0.0,0,0.0,0
+H12,httpx,implementation,How are SSL contexts created?,lexical,1,10,2,2.8238670001883293,0,0.0,1,1.0,1,1.0,0.5
+H12,httpx,implementation,How are SSL contexts created?,semantic,1,10,1,92.91341100015416,1,1.0,1,1.0,1,1.0,1.0
+H12,httpx,implementation,How are SSL contexts created?,hybrid,1,10,1,93.78933100015274,1,1.0,1,1.0,1,1.0,1.0
+H03,httpx,exact_identifier,Locate URL.copy_with.,semantic,1,10,4,92.26984799988713,0,0.0,1,1.0,1,1.0,0.25
+H03,httpx,exact_identifier,Locate URL.copy_with.,hybrid,1,10,1,97.45786599978601,1,1.0,1,1.0,1,1.0,1.0
+H03,httpx,exact_identifier,Locate URL.copy_with.,lexical,1,10,1,8.659687000090344,1,1.0,1,1.0,1,1.0,1.0
+H02,httpx,exact_identifier,Find Response.raise_for_status.,hybrid,1,10,1,112.14380199999141,1,1.0,1,1.0,1,1.0,1.0
+H02,httpx,exact_identifier,Find Response.raise_for_status.,lexical,1,10,1,7.595926000249165,1,1.0,1,1.0,1,1.0,1.0
+H02,httpx,exact_identifier,Find Response.raise_for_status.,semantic,1,10,2,94.958762999795,0,0.0,1,1.0,1,1.0,0.5
+H07,httpx,functionality,How are cookies extracted from HTTP responses?,lexical,1,10,,4.209253999761131,0,0.0,0,0.0,0,0.0,0
+H07,httpx,functionality,How are cookies extracted from HTTP responses?,semantic,1,10,1,48.611057000016444,1,1.0,1,1.0,1,1.0,1.0
+H07,httpx,functionality,How are cookies extracted from HTTP responses?,hybrid,1,10,,59.86129400025675,0,0.0,0,0.0,0,0.0,0
+H14,httpx,implementation,How are form fields and file fields assembled into multipart upload chunks?,semantic,3,10,,101.78575300005832,0,0.0,0,0.0,0,0.0,0
+H14,httpx,implementation,How are form fields and file fields assembled into multipart upload chunks?,hybrid,3,10,,124.832614999832,0,0.0,0,0.0,0,0.0,0
+H14,httpx,implementation,How are form fields and file fields assembled into multipart upload chunks?,lexical,3,10,,1.4879889999974694,0,0.0,0,0.0,0,0.0,0
+H23,httpx,error_handling,How are conflicting cookies with the same name handled?,hybrid,2,10,1,104.35596300021643,1,0.5,1,1.0,1,1.0,1.0
+H23,httpx,error_handling,How are conflicting cookies with the same name handled?,lexical,2,10,10,1.5583879999212513,0,0.0,0,0.0,1,0.5,0.1
+H23,httpx,error_handling,How are conflicting cookies with the same name handled?,semantic,2,10,1,120.09960299974409,1,0.5,1,1.0,1,1.0,1.0
+H05,httpx,functionality,Which synchronous convenience functions initiate HTTP GET requests?,lexical,2,10,8,6.725139999616658,0,0.0,0,0.0,1,0.5,0.125
+H05,httpx,functionality,Which synchronous convenience functions initiate HTTP GET requests?,semantic,2,10,2,150.32298200003424,0,0.0,1,1.0,1,1.0,0.5
+H05,httpx,functionality,Which synchronous convenience functions initiate HTTP GET requests?,hybrid,2,10,1,120.58795999973881,1,0.5,1,0.5,1,1.0,1.0
+H01,httpx,exact_identifier,Locate Client.send.,semantic,1,10,1,42.88019000023269,1,1.0,1,1.0,1,1.0,1.0
+H01,httpx,exact_identifier,Locate Client.send.,hybrid,1,10,1,47.79041399979178,1,1.0,1,1.0,1,1.0,1.0
+H01,httpx,exact_identifier,Locate Client.send.,lexical,1,10,1,2.1791240001221013,1,1.0,1,1.0,1,1.0,1.0
+H18,httpx,architecture,How does digest authentication process a server challenge?,hybrid,3,10,1,56.26508199975433,1,0.3333333333333333,1,1.0,1,1.0,1.0
+H18,httpx,architecture,How does digest authentication process a server challenge?,lexical,3,10,1,1.3139019997652213,1,0.3333333333333333,1,0.6666666666666666,1,1.0,1.0
+H18,httpx,architecture,How does digest authentication process a server challenge?,semantic,3,10,1,98.29379000029803,1,0.3333333333333333,1,0.6666666666666666,1,1.0,1.0
+J14,jinja,implementation,How are bytecode cache keys generated?,lexical,1,10,,3.098603000125877,0,0.0,0,0.0,0,0.0,0
+J14,jinja,implementation,How are bytecode cache keys generated?,semantic,1,10,1,120.50326000007772,1,1.0,1,1.0,1,1.0,1.0
+J14,jinja,implementation,How are bytecode cache keys generated?,hybrid,1,10,,124.21987299967441,0,0.0,0,0.0,0,0.0,0
+J07,jinja,functionality,How are missing values replaced with defaults?,semantic,1,10,1,145.77239499976713,1,1.0,1,1.0,1,1.0,1.0
+J07,jinja,functionality,How are missing values replaced with defaults?,hybrid,1,10,5,80.45733600010863,0,0.0,1,1.0,1,1.0,0.2
+J07,jinja,functionality,How are missing values replaced with defaults?,lexical,1,10,,1.5716520001660683,0,0.0,0,0.0,0,0.0,0
+J15,jinja,architecture,"How does Jinja load a named filesystem template, compile it on a cache miss, and construct the template object?",hybrid,6,10,1,126.83752799966896,1,0.16666666666666666,1,0.5,1,0.5,1.0
+J15,jinja,architecture,"How does Jinja load a named filesystem template, compile it on a cache miss, and construct the template object?",lexical,6,10,1,5.371691000163992,1,0.16666666666666666,1,0.5,1,0.6666666666666666,1.0
+J15,jinja,architecture,"How does Jinja load a named filesystem template, compile it on a cache miss, and construct the template object?",semantic,6,10,1,101.95191599996178,1,0.16666666666666666,1,0.16666666666666666,1,0.5,1.0
+J21,jinja,error_handling,How are template syntax errors raised?,lexical,2,10,2,2.7961869996033784,0,0.0,1,0.5,1,0.5,0.5
+J21,jinja,error_handling,How are template syntax errors raised?,semantic,2,10,1,96.54240999998365,1,0.5,1,0.5,1,0.5,1.0
+J21,jinja,error_handling,How are template syntax errors raised?,hybrid,2,10,1,80.0900939998428,1,0.5,1,0.5,1,0.5,1.0
+J05,jinja,functionality,How are templates created directly from strings?,semantic,1,10,2,79.31547599991973,0,0.0,1,1.0,1,1.0,0.5
+J05,jinja,functionality,How are templates created directly from strings?,hybrid,1,10,8,71.57430600000225,0,0.0,0,0.0,1,1.0,0.125
+J05,jinja,functionality,How are templates created directly from strings?,lexical,1,10,,1.3180869996176625,0,0.0,0,0.0,0,0.0,0
+J03,jinja,exact_identifier,Locate FileSystemLoader.get_source.,hybrid,1,10,1,66.73394500012364,1,1.0,1,1.0,1,1.0,1.0
+J03,jinja,exact_identifier,Locate FileSystemLoader.get_source.,lexical,1,10,4,1.493211000251904,0,0.0,1,1.0,1,1.0,0.25
+J03,jinja,exact_identifier,Locate FileSystemLoader.get_source.,semantic,1,10,1,101.85962100013057,1,1.0,1,1.0,1,1.0,1.0
+J11,jinja,implementation,Where are conditional statements parsed?,lexical,1,10,,0.8247539999501896,0,0.0,0,0.0,0,0.0,0
+J11,jinja,implementation,Where are conditional statements parsed?,semantic,1,10,1,108.21836399964013,1,1.0,1,1.0,1,1.0,1.0
+J11,jinja,implementation,Where are conditional statements parsed?,hybrid,1,10,4,95.55156699980216,0,0.0,1,1.0,1,1.0,0.25
+J04,jinja,exact_identifier,Find SandboxedEnvironment.is_safe_attribute.,semantic,1,10,1,93.8477800000328,1,1.0,1,1.0,1,1.0,1.0
+J04,jinja,exact_identifier,Find SandboxedEnvironment.is_safe_attribute.,hybrid,1,10,1,148.08770299987373,1,1.0,1,1.0,1,1.0,1.0
+J04,jinja,exact_identifier,Find SandboxedEnvironment.is_safe_attribute.,lexical,1,10,1,1.4421999999285617,1,1.0,1,1.0,1,1.0,1.0
+J06,jinja,functionality,How are templates rendered asynchronously?,hybrid,1,10,1,135.19183300013538,1,1.0,1,1.0,1,1.0,1.0
+J06,jinja,functionality,How are templates rendered asynchronously?,lexical,1,10,1,4.034068999771989,1,1.0,1,1.0,1,1.0,1.0
+J06,jinja,functionality,How are templates rendered asynchronously?,semantic,1,10,2,69.17619299974831,0,0.0,1,1.0,1,1.0,0.5
+J08,jinja,functionality,How are template values converted into JSON?,lexical,2,10,2,2.3360149998552515,0,0.0,1,1.0,1,1.0,0.5
+J08,jinja,functionality,How are template values converted into JSON?,semantic,2,10,2,57.58286100035548,0,0.0,1,0.5,1,1.0,0.5
+J08,jinja,functionality,How are template values converted into JSON?,hybrid,2,10,1,61.01572900024621,1,0.5,1,1.0,1,1.0,1.0
+J09,jinja,functionality,How are variables resolved within a template context?,semantic,2,10,,61.82290600008855,0,0.0,0,0.0,0,0.0,0
+J09,jinja,functionality,How are variables resolved within a template context?,hybrid,2,10,,63.70338999977321,0,0.0,0,0.0,0,0.0,0
+J09,jinja,functionality,How are variables resolved within a template context?,lexical,2,10,,2.868706999834103,0,0.0,0,0.0,0,0.0,0
+J20,jinja,error_handling,What happens when a requested template file cannot be found?,hybrid,2,10,,67.28008900017812,0,0.0,0,0.0,0,0.0,0
+J20,jinja,error_handling,What happens when a requested template file cannot be found?,lexical,2,10,,2.536832000259892,0,0.0,0,0.0,0,0.0,0
+J20,jinja,error_handling,What happens when a requested template file cannot be found?,semantic,2,10,,62.62363500036372,0,0.0,0,0.0,0,0.0,0
+J02,jinja,exact_identifier,Find Environment.get_template.,lexical,1,10,1,4.392772000301193,1,1.0,1,1.0,1,1.0,1.0
+J02,jinja,exact_identifier,Find Environment.get_template.,semantic,1,10,7,88.11066599992046,0,0.0,0,0.0,1,1.0,0.14285714285714285
+J02,jinja,exact_identifier,Find Environment.get_template.,hybrid,1,10,1,61.063975999786635,1,1.0,1,1.0,1,1.0,1.0
+J10,jinja,implementation,Where are template strings converted into tokens?,semantic,2,10,1,58.041050999690924,1,0.5,1,0.5,1,0.5,1.0
+J10,jinja,implementation,Where are template strings converted into tokens?,hybrid,2,10,1,61.654781000015646,1,0.5,1,0.5,1,0.5,1.0
+J10,jinja,implementation,Where are template strings converted into tokens?,lexical,2,10,,2.2663830000055896,0,0.0,0,0.0,0,0.0,0
+J01,jinja,exact_identifier,Locate Template.render.,hybrid,1,10,1,59.804569000334595,1,1.0,1,1.0,1,1.0,1.0
+J01,jinja,exact_identifier,Locate Template.render.,lexical,1,10,2,4.451238000001467,0,0.0,1,1.0,1,1.0,0.5
+J01,jinja,exact_identifier,Locate Template.render.,semantic,1,10,5,59.50468399987585,0,0.0,1,1.0,1,1.0,0.2
+J13,jinja,implementation,Where are template inheritance statements compiled?,lexical,1,10,,2.3054250000313914,0,0.0,0,0.0,0,0.0,0
+J13,jinja,implementation,Where are template inheritance statements compiled?,semantic,1,10,3,56.615189999774884,0,0.0,1,1.0,1,1.0,0.3333333333333333
+J13,jinja,implementation,Where are template inheritance statements compiled?,hybrid,1,10,6,58.31515899990336,0,0.0,0,0.0,1,1.0,0.16666666666666666
+J18,jinja,architecture,How is compiled template bytecode retrieved from the filesystem cache?,semantic,3,10,1,65.82309199984593,1,0.3333333333333333,1,0.3333333333333333,1,0.6666666666666666,1.0
+J18,jinja,architecture,How is compiled template bytecode retrieved from the filesystem cache?,hybrid,3,10,6,68.34307899998748,0,0.0,0,0.0,1,0.3333333333333333,0.16666666666666666
+J18,jinja,architecture,How is compiled template bytecode retrieved from the filesystem cache?,lexical,3,10,,2.2870169996167533,0,0.0,0,0.0,0,0.0,0
+J24,jinja,error_handling,How does the sandbox reject unsafe callable objects?,hybrid,3,10,1,64.0547040002275,1,0.3333333333333333,1,0.6666666666666666,1,1.0,1.0
+J24,jinja,error_handling,How does the sandbox reject unsafe callable objects?,lexical,3,10,2,1.633109000067634,0,0.0,1,0.3333333333333333,1,0.6666666666666666,0.5
+J24,jinja,error_handling,How does the sandbox reject unsafe callable objects?,semantic,3,10,1,61.48969500009116,1,0.3333333333333333,1,0.6666666666666666,1,0.6666666666666666,1.0
+J16,jinja,architecture,How does ordinary synchronous template rendering initialize its execution context?,lexical,3,10,,3.2082879997687996,0,0.0,0,0.0,0,0.0,0
+J16,jinja,architecture,How does ordinary synchronous template rendering initialize its execution context?,semantic,3,10,7,69.0417279997746,0,0.0,0,0.0,1,0.3333333333333333,0.14285714285714285
+J16,jinja,architecture,How does ordinary synchronous template rendering initialize its execution context?,hybrid,3,10,6,69.97652500012919,0,0.0,0,0.0,1,0.3333333333333333,0.16666666666666666
+J12,jinja,implementation,Where is Python code generated for template loops?,semantic,1,10,8,57.305473999804235,0,0.0,0,0.0,1,1.0,0.125
+J12,jinja,implementation,Where is Python code generated for template loops?,hybrid,1,10,,61.47939599986785,0,0.0,0,0.0,0,0.0,0
+J12,jinja,implementation,Where is Python code generated for template loops?,lexical,1,10,,2.370496999901661,0,0.0,0,0.0,0,0.0,0
+J22,jinja,error_handling,How does Jinja reject parent-directory traversal in template path strings?,hybrid,1,10,,89.19365199972162,0,0.0,0,0.0,0,0.0,0
+J22,jinja,error_handling,How does Jinja reject parent-directory traversal in template path strings?,lexical,1,10,,4.83653699984643,0,0.0,0,0.0,0,0.0,0
+J22,jinja,error_handling,How does Jinja reject parent-directory traversal in template path strings?,semantic,1,10,,67.60346400005801,0,0.0,0,0.0,0,0.0,0
+J19,jinja,architecture,How does Jinja check attributes obtained through Python attribute lookup and represent unsafe access in the sandbox?,lexical,4,10,1,2.787101000194525,1,0.25,1,0.5,1,0.75,1.0
+J19,jinja,architecture,How does Jinja check attributes obtained through Python attribute lookup and represent unsafe access in the sandbox?,semantic,4,10,1,76.31869299984828,1,0.25,1,0.5,1,1.0,1.0
+J19,jinja,architecture,How does Jinja check attributes obtained through Python attribute lookup and represent unsafe access in the sandbox?,hybrid,4,10,1,78.50979799968627,1,0.25,1,0.75,1,0.75,1.0
+J23,jinja,error_handling,"How does Jinja raise errors on unsupported operations involving undefined values, including StrictUndefined?",semantic,2,10,1,80.22752600027161,1,0.5,1,1.0,1,1.0,1.0
+J23,jinja,error_handling,"How does Jinja raise errors on unsupported operations involving undefined values, including StrictUndefined?",hybrid,2,10,1,76.80811499994888,1,0.5,1,1.0,1,1.0,1.0
+J23,jinja,error_handling,"How does Jinja raise errors on unsupported operations involving undefined values, including StrictUndefined?",lexical,2,10,1,3.3828179998636188,1,0.5,1,1.0,1,1.0,1.0
+J17,jinja,architecture,How is template source converted into an abstract syntax tree?,hybrid,4,10,6,65.24903299987272,0,0.0,0,0.0,1,0.25,0.16666666666666666
+J17,jinja,architecture,How is template source converted into an abstract syntax tree?,lexical,4,10,,2.6822499999070715,0,0.0,0,0.0,0,0.0,0
+J17,jinja,architecture,How is template source converted into an abstract syntax tree?,semantic,4,10,,61.90410299996074,0,0.0,0,0.0,0,0.0,0

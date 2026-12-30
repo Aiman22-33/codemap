@@ -1,0 +1,21 @@
+{
+  "dataset_sha256": "da00028118877e5dcaffa589b817fd31edbcd2353934a36d74ff31b4e6a0afd5",
+  "databases_sha256": {
+    "click": "285690fb943b1e508a88bcfbf48c0e7e543a9fb7c8633a41fb841587f2467862",
+    "httpx": "a7112b1cdb9d99481f43f90890c2c84bb360808293d34831397cce90ee1af952",
+    "jinja": "8bf4d3104288bc9893ab7f53a1b14b0695fbfa32c8246f597829e1f0eba04109"
+  },
+  "model": "BAAI/bge-small-en-v1.5",
+  "search_sha256": "bc53aa091cf3e5f41d784ede21cd14e57a4738ae1dfdb0828d69c8a472f25692",
+  "seed": 631,
+  "measured": 216,
+  "limit": 10,
+  "hybrid_weights": [
+    1,
+    1
+  ],
+  "warmups": 9,
+  "labels": "AI-assisted, incomplete judgments, no independent human review",
+  "averaging": "Equal weight per query. Misses at 10 score zero.",
+  "matching": "Repository, relative path, qualified name and start line"
+}

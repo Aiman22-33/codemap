@@ -1,0 +1,23 @@
+digraph G {
+ graph [bgcolor="#F8FAFC",pad=0.32,nodesep=0.36,ranksep=0.43,labelloc=t,labeljust=l,fontname="DejaVu Sans Bold",fontcolor="#15304D",fontsize=19,label="CodeMap   /   05     Investigations and feedback\n"];
+ node [shape=box,style="filled,rounded",fillcolor="#E2EEFE",color="#91B9E6",fontname="DejaVu Sans",fontcolor="#133454",fontsize=13,margin="0.20,0.12"];
+ edge [color="#56708A",arrowsize=0.7,fontname="DejaVu Sans",fontsize=11,fontcolor="#334D65"];
+A [label="Saved Investigations tab" fillcolor="#14375A",fontcolor=white,color="#14375A"];
+B [label="Repository, query, mode, symbol\nTitle, notes and references" ];
+C [label="InvestigationManager\nSave, list or edit by ID" ];
+D [label="FeedbackManager\nOptional rating, helpfulness, comment" ];
+E [label="investigations.db\nInvestigations and linked feedback" fillcolor="#D2F5ED",color="#57B6A1"];
+F [label="Feedback summary" ];
+G [label="JSON preview and download" fillcolor="#D2F5ED",color="#57B6A1"];
+H [label="Confirmed deletion\nCascade to linked feedback" fillcolor="#FFF0D5",color="#DEAB4A"];
+A -> B [label=""];
+B -> C [label=""];
+C -> D [label="selected ID"];
+C -> E [label=""];
+D -> E [label=""];
+D -> F [label=""];
+F -> G [label=""];
+C -> G [label="record"];
+D -> G [label="feedback"];
+C -> H [label=""];
+}

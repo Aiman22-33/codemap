@@ -1,0 +1,27 @@
+digraph G {
+ graph [bgcolor="#F8FAFC",pad=0.32,nodesep=0.36,ranksep=0.43,labelloc=t,labeljust=l,fontname="DejaVu Sans Bold",fontcolor="#15304D",fontsize=19,label="CodeMap   /   02     Repository refresh\n"];
+ node [shape=box,style="filled,rounded",fillcolor="#E2EEFE",color="#91B9E6",fontname="DejaVu Sans",fontcolor="#133454",fontsize=13,margin="0.20,0.12"];
+ edge [color="#56708A",arrowsize=0.7,fontname="DejaVu Sans",fontsize=11,fontcolor="#334D65"];
+A [label="RepositoryManager\nAdd or refresh" fillcolor="#14375A",fontcolor=white,color="#14375A"];
+B [label="Scan Python files\nHash content and check index" ];
+C [label="Full build\nNew or incompatible" ];
+D [label="Compare path and hash" ];
+E [label="Reuse existing index" fillcolor="#D2F5ED",color="#57B6A1"];
+F [label="Copy index and remove\nold rows for changes" ];
+G [label="Parse new or modified files\nUpdate symbols, calls and FTS5" ];
+H [label="Generate pending vectors if enabled\nSave metadata and revision" ];
+I [label="Validate candidate index" ];
+J [label="Publish updated index" fillcolor="#D2F5ED",color="#57B6A1"];
+K [label="Discard failed build\nKeep prior index if present" fillcolor="#FFF0D5",color="#DEAB4A"];
+A -> B [label=""];
+B -> C [label="incompatible"];
+B -> D [label="compatible"];
+D -> E [label="no changes"];
+D -> F [label="changes"];
+C -> G [label="all files"];
+F -> G [label="remaining work"];
+G -> H [label=""];
+H -> I [label=""];
+I -> J [label="pass"];
+I -> K [label="failure"];
+}

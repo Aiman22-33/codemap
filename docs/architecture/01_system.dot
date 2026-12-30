@@ -1,0 +1,27 @@
+digraph G {
+ graph [bgcolor="#F8FAFC",pad=0.32,nodesep=0.36,ranksep=0.43,labelloc=t,labeljust=l,fontname="DejaVu Sans Bold",fontcolor="#15304D",fontsize=19,label="CodeMap   /   01     System overview\n"];
+ node [shape=box,style="filled,rounded",fillcolor="#E2EEFE",color="#91B9E6",fontname="DejaVu Sans",fontcolor="#133454",fontsize=13,margin="0.20,0.12"];
+ edge [color="#56708A",arrowsize=0.7,fontname="DejaVu Sans",fontsize=11,fontcolor="#334D65"];
+A [label="Streamlit\napp.py" fillcolor="#14375A",fontcolor=white,color="#14375A"];
+B [label="Command line\ncli.py" fillcolor="#14375A",fontcolor=white,color="#14375A"];
+C [label="Repository manager\nIncremental refresh" ];
+D [label="Search and navigation" ];
+E [label="Full indexer" ];
+F [label="Investigations\nand feedback" ];
+G [label="SQLite repository index\nSymbols, edges, FTS5, vectors" fillcolor="#D2F5ED",color="#57B6A1"];
+H [label="Explanation pane" ];
+I [label="Investigations database" fillcolor="#D2F5ED",color="#57B6A1"];
+J [label="Optional Gemini API" fillcolor="#FFF0D5",color="#DEAB4A"];
+A -> C [label=""];
+A -> D [label=""];
+A -> F [label=""];
+A -> H [label=""];
+B -> D [label=""];
+B -> E [label=""];
+C -> G [label=""];
+D -> G [label=""];
+E -> G [label=""];
+F -> I [label=""];
+H -> G [label="local evidence"];
+H -> J [label="with consent"];
+}

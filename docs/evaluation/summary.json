@@ -1,0 +1,68 @@
+{
+    "total_workflows": 15,
+    "complete_workflows": 12,
+    "workflow_success_pct": 80.0,
+    "total_planned_checks": 150,
+    "passed_checks": 147,
+    "failed_checks": 3,
+    "skipped_checks": 0,
+    "planned_check_pass_pct": 98.0,
+    "reference_fallbacks": 3,
+    "stage_results": {
+        "search_results": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "relevant_top10": {
+            "PASS": 12,
+            "FAIL": 3,
+            "SKIPPED": 0
+        },
+        "symbol_inspection": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "find_usages": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "find_callees": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "impact_analysis": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "local_explanation": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "source_freshness": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "investigation_persistence": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        },
+        "feedback_json_export": {
+            "PASS": 15,
+            "FAIL": 0,
+            "SKIPPED": 0
+        }
+    },
+    "selection_method": "First labeled relevant result within hybrid top 10; known-target fallback for downstream checks when retrieval misses.",
+    "synthetic_feedback": true,
+    "browser_testing": false,
+    "independent_usability_testing": false,
+    "gemini_api_calls": 0
+}

@@ -1,0 +1,28 @@
+id,original,components,checks
+C06,"src/click/core.py:2508, src/click/core.py:2513",2,exact | exact
+C06,"src/click/_base_utils.py:7-14, src/click/core.py:2521",2,exact | exact
+C06,"src/click/exceptions.py:268-301, src/click/core.py:2524",2,exact | exact
+C06,"src/click/core.py:2464, src/click/core.py:2486",2,exact | exact
+C06,"src/click/shell_completion.py:717, src/click/shell_completion.py:731",2,exact | exact
+C24,"src/click/types.py:215-222, src/click/types.py:873",2,exact | exact
+H01,"httpx/_client.py:910, httpx/_client.py:584-591",2,exact | exact
+H01,"httpx/_client.py:912, httpx/_client.py:457-473",2,exact | exact
+H01,"httpx/_client.py:914, httpx/_client.py:930-962",2,exact | exact
+H11,"httpx/_client.py:429, httpx/_models.py:139-379",2,exact | exact
+H17,"httpx/_client.py:1625, httpx/_client.py:584-591",2,exact | exact
+H17,"httpx/_client.py:1627, httpx/_client.py:457-473",2,exact | exact
+H17,"httpx/_client.py:1629, httpx/_client.py:1645-1677",2,exact | exact
+H17,"httpx/_client.py:1637, httpx/_models.py:482-494",2,exact | exact
+H17,"httpx/_client.py:1642, httpx/_client.py:179-182",2,exact | exact
+H21,"httpx/_transports/default.py:99, httpx/_transports/default.py:74-92",2,exact | exact
+H21,"httpx/_transports/default.py:98, httpx/_transports/default.py:105, httpx/_transports/default.py:106, httpx/_transports/default.py:111, httpx/_transports/default.py:117",5,exact | exact | exact | exact | exact
+J01,"src/jinja2/environment.py:1285, src/jinja2/environment.py:1294-1315",2,exact | exact
+J01,"src/jinja2/environment.py:1287, src/jinja2/environment.py:1369-1384",2,exact | exact
+J01,"src/jinja2/environment.py:1292, src/jinja2/environment.py:935-941",2,exact | exact
+J06,"src/jinja2/environment.py:1308, src/jinja2/environment.py:1369-1384",2,exact | exact
+J06,"src/jinja2/environment.py:1314-1315, src/jinja2/environment.py:935-941",2,range | exact
+J06,"src/jinja2/environment.py:1315, src/jinja2/environment.py:935-941",2,exact | exact
+J06,"src/jinja2/environment.py:1304, src/jinja2/environment.py:1308, src/jinja2/environment.py:1311, src/jinja2/environment.py:1312",4,exact | exact | exact | exact
+J15,"src/jinja2/environment.py:974, src/jinja2/environment.py:1110-1130",2,exact | exact
+J21,"src/jinja2/ext.py:363, src/jinja2/ext.py:411, src/jinja2/ext.py:433",3,exact | exact | exact
+J21,"src/jinja2/ext.py:489, src/jinja2/ext.py:493",2,exact | exact

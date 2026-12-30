@@ -1,0 +1,16 @@
+id,repository,symbol,original,flagged,passed,normalized,remaining,seconds,input,output,tokens
+C01,click,Group.add_command,8,0,1,8,0,5.15,904,498,1402
+C06,click,Group.resolve_command,16,5,0,20,0,2.113,1747,790,2537
+C11,click,Command._assign_args,12,0,1,12,0,4.726,2895,687,3582
+C15,click,Command._parse_args,15,0,1,15,0,1.951,2761,683,3444
+C24,click,UUIDParameterType.convert,10,1,0,11,0,1.354,1092,463,1555
+H01,httpx,Client.send,19,3,0,20,0,3.08,1783,695,2478
+H06,httpx,BasicAuth._build_auth_header,9,0,1,9,0,1.498,1097,484,1581
+H11,httpx,BaseClient._merge_headers,6,1,0,6,0,1.199,792,325,1117
+H17,httpx,AsyncClient.send,19,5,0,24,0,2.045,1896,761,2657
+H21,httpx,map_httpcore_exceptions,14,2,0,19,0,5.249,1636,713,2349
+J01,jinja,Template.render,9,3,0,10,0,3.009,1430,647,2077
+J06,jinja,Template.render_async,8,4,0,12,0,2.496,1368,644,2012
+J11,jinja,Parser.parse_if,16,0,1,16,0,2.01,1721,692,2413
+J15,jinja,Environment._load_template,13,1,0,13,0,2.151,1369,699,2068
+J21,jinja,Parser.fail,11,2,0,14,0,6.394,1273,577,1850

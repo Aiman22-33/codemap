@@ -1,0 +1,5 @@
+repository,passed,original,flagged,valid_pct,normalized,remaining,seconds,input,output,tokens
+click,3,61,6,90.16,66,0,3.059,9399,3121,12520
+httpx,1,67,11,83.58,78,0,2.614,7204,2978,10182
+jinja,1,57,10,82.46,65,0,3.212,7161,3259,10420
+all,5,185,27,85.41,209,0,2.962,23764,9358,33122

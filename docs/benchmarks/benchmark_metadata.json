@@ -1,0 +1,28 @@
+{
+  "exported_at": "2026-12-29T21:06:02.658490+00:00",
+  "environment": "Google Colab",
+  "python_version": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "packages_at_export": {
+    "fastembed": "0.10.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "streamlit": "1.69.0",
+    "pytest": "9.2.0"
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "index_format_version": 2,
+  "repository_revisions": {
+    "Requests": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+    "Flask": "49943b5a94413a530761350f04e896f76e8d620e"
+  },
+  "benchmark_counts": {
+    "full_indexing": 6,
+    "unchanged_indexing": 20,
+    "incremental_indexing": 30,
+    "search_latency": 150,
+    "total": 206
+  }
+}

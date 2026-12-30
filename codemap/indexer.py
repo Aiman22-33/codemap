@@ -1,4 +1,6 @@
 import ast
+import os
+import tempfile
 from pathlib import Path
 
 from .db import connect
@@ -11,11 +13,25 @@ EXCLUDE_DIRS = {
 
 
 def iter_py_files(root: Path):
-    for p in root.rglob("*.py"):
-        rel = p.relative_to(root)
-        if any(part in EXCLUDE_DIRS for part in rel.parts[:-1]):
-            continue
-        yield p
+    from .limits import eligible_files
+    yield from eligible_files(root, EXCLUDE_DIRS)
+
+
+def store_imports(conn, file_id, tree):
+    """Record static import statements, including conditional and local imports."""
+    rows = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                if isinstance(node, ast.Import):
+                    module = alias.name
+                    binding = alias.asname or module.split(".")[0]
+                else:
+                    prefix = "." * node.level + (node.module or "")
+                    module = prefix + ("" if prefix.endswith(".") else ".") + alias.name
+                    binding = alias.asname or alias.name
+                rows.append((file_id, node.lineno, module, binding))
+    conn.executemany("INSERT INTO module_imports VALUES (?,?,?,?)", rows)
 
 
 def call_name(node):
@@ -131,14 +147,10 @@ class Extractor(ast.NodeVisitor):
         self.stack.pop()
 
 
-def index_repo(root, db_path=".codemap.db", embed=True):
+def _build_index(root, db_path=".codemap.db", embed=True):
     root = Path(root).resolve()
     if not root.exists():
         raise FileNotFoundError(f"Repository not found: {root}")
-
-    dbp = Path(db_path)
-    if dbp.exists():
-        dbp.unlink()
 
     conn = connect(db_path)
     n_files = n_symbols = n_edges = 0
@@ -158,6 +170,7 @@ def index_repo(root, db_path=".codemap.db", embed=True):
         rel = str(p.relative_to(root)).replace("\\", "/")
         cur = conn.execute("INSERT INTO files(path, loc) VALUES (?, ?)", (rel, len(lines)))
         fid = cur.lastrowid
+        store_imports(conn, fid, tree)
         n_files += 1
 
         for rec in ex.records:
@@ -205,7 +218,59 @@ def index_repo(root, db_path=".codemap.db", embed=True):
             )
             conn.commit()
         except Exception as exc:
-            print(f"[warn] Skipping embeddings: {exc}")
+            conn.close()
+            raise RuntimeError(f"Embedding failed: {exc}") from exc
 
     conn.close()
     return {"files": n_files, "symbols": n_symbols, "edges": n_edges}
+
+
+def index_repo(root, db_path=".codemap.db", embed=True):
+    """Build a new index before replacing the existing database."""
+
+    root = Path(root).resolve()
+
+    if not root.is_dir():
+        raise FileNotFoundError(f"Repository not found: {root}")
+
+    target = Path(db_path).resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(
+        prefix=".codemap_build_",
+        dir=target.parent
+    ) as temp_dir:
+
+        temp_db = Path(temp_dir) / "index.db"
+
+        stats = _build_index(root, str(temp_db), embed=embed)
+
+        if stats["files"] == 0:
+            raise ValueError("No valid Python files found.")
+
+        conn = connect(str(temp_db))
+
+        try:
+            integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+
+            if integrity != "ok":
+                raise RuntimeError("Database integrity check failed.")
+
+            if embed:
+                missing = conn.execute(
+                    "SELECT COUNT(*) FROM symbols WHERE embedding IS NULL"
+                ).fetchone()[0]
+
+                if missing:
+                    raise RuntimeError("Some embeddings are missing.")
+
+        finally:
+            conn.close()
+
+        for suffix in ("-wal", "-shm", "-journal"):
+            if Path(str(target) + suffix).exists():
+                raise RuntimeError("Target database has active SQLite sidecar files.")
+
+        os.replace(temp_db, target)
+
+    return stats

@@ -1,0 +1,151 @@
+repository,mode,query,run,latency_ms,result_count
+Requests,lexical,How does the library send HTTP requests?,1,2.115913997840835,10
+Requests,lexical,How does the library send HTTP requests?,2,1.671501999226166,10
+Requests,lexical,How does the library send HTTP requests?,3,1.5908690002106596,10
+Requests,lexical,How does the library send HTTP requests?,4,1.5270559997588862,10
+Requests,lexical,How does the library send HTTP requests?,5,1.4075779981794767,10
+Requests,lexical,How are cookies managed?,1,0.585518002480967,10
+Requests,lexical,How are cookies managed?,2,0.491836999572115,10
+Requests,lexical,How are cookies managed?,3,0.4615860016201623,10
+Requests,lexical,How are cookies managed?,4,0.5033439992985222,10
+Requests,lexical,How are cookies managed?,5,0.44862399954581633,10
+Requests,lexical,How does authentication work?,1,0.5146539988345467,10
+Requests,lexical,How does authentication work?,2,0.4408290005812887,10
+Requests,lexical,How does authentication work?,3,0.42810200102394447,10
+Requests,lexical,How does authentication work?,4,0.4300799992051907,10
+Requests,lexical,How does authentication work?,5,0.4571069985104259,10
+Requests,lexical,How are HTTP redirects handled?,1,0.7173289995989762,10
+Requests,lexical,How are HTTP redirects handled?,2,0.7337540009757504,10
+Requests,lexical,How are HTTP redirects handled?,3,0.6926479982212186,10
+Requests,lexical,How are HTTP redirects handled?,4,0.7334309993893839,10
+Requests,lexical,How are HTTP redirects handled?,5,0.7054960005916655,10
+Requests,lexical,How is an HTTP response decoded?,1,1.122158999351086,10
+Requests,lexical,How is an HTTP response decoded?,2,1.12692300172057,10
+Requests,lexical,How is an HTTP response decoded?,3,1.047233999997843,10
+Requests,lexical,How is an HTTP response decoded?,4,1.0292900005879346,10
+Requests,lexical,How is an HTTP response decoded?,5,1.0086349975608755,10
+Requests,semantic,How does the library send HTTP requests?,1,33.82223399967188,10
+Requests,semantic,How does the library send HTTP requests?,2,35.248763000709005,10
+Requests,semantic,How does the library send HTTP requests?,3,36.41072400205303,10
+Requests,semantic,How does the library send HTTP requests?,4,33.28677900208277,10
+Requests,semantic,How does the library send HTTP requests?,5,38.58284300076775,10
+Requests,semantic,How are cookies managed?,1,40.87985200021649,10
+Requests,semantic,How are cookies managed?,2,33.18233800018788,10
+Requests,semantic,How are cookies managed?,3,32.68167600253946,10
+Requests,semantic,How are cookies managed?,4,31.424316999618895,10
+Requests,semantic,How are cookies managed?,5,31.364833997940877,10
+Requests,semantic,How does authentication work?,1,31.740807000460336,10
+Requests,semantic,How does authentication work?,2,31.412850999913644,10
+Requests,semantic,How does authentication work?,3,31.449348000023747,10
+Requests,semantic,How does authentication work?,4,31.356945000879932,10
+Requests,semantic,How does authentication work?,5,32.54437899886398,10
+Requests,semantic,How are HTTP redirects handled?,1,33.725755998602835,10
+Requests,semantic,How are HTTP redirects handled?,2,33.69689100145479,10
+Requests,semantic,How are HTTP redirects handled?,3,33.51630599718192,10
+Requests,semantic,How are HTTP redirects handled?,4,33.050250000087544,10
+Requests,semantic,How are HTTP redirects handled?,5,33.56374400027562,10
+Requests,semantic,How is an HTTP response decoded?,1,33.649034001427935,10
+Requests,semantic,How is an HTTP response decoded?,2,34.02841899878695,10
+Requests,semantic,How is an HTTP response decoded?,3,34.49381599784829,10
+Requests,semantic,How is an HTTP response decoded?,4,33.98213900072733,10
+Requests,semantic,How is an HTTP response decoded?,5,33.8906010001665,10
+Requests,hybrid,How does the library send HTTP requests?,1,37.27458099820069,10
+Requests,hybrid,How does the library send HTTP requests?,2,35.99184600170702,10
+Requests,hybrid,How does the library send HTTP requests?,3,45.40133400223567,10
+Requests,hybrid,How does the library send HTTP requests?,4,37.430008000228554,10
+Requests,hybrid,How does the library send HTTP requests?,5,40.86796199771925,10
+Requests,hybrid,How are cookies managed?,1,32.60794100060593,10
+Requests,hybrid,How are cookies managed?,2,34.77704499891843,10
+Requests,hybrid,How are cookies managed?,3,33.24644699750934,10
+Requests,hybrid,How are cookies managed?,4,33.28926099857199,10
+Requests,hybrid,How are cookies managed?,5,37.31443899960141,10
+Requests,hybrid,How does authentication work?,1,33.39634399890201,10
+Requests,hybrid,How does authentication work?,2,33.02887400059262,10
+Requests,hybrid,How does authentication work?,3,32.88135399998282,10
+Requests,hybrid,How does authentication work?,4,32.88813699691673,10
+Requests,hybrid,How does authentication work?,5,32.586399000138044,10
+Requests,hybrid,How are HTTP redirects handled?,1,34.67902599732042,10
+Requests,hybrid,How are HTTP redirects handled?,2,47.912425001413794,10
+Requests,hybrid,How are HTTP redirects handled?,3,41.28763200060348,10
+Requests,hybrid,How are HTTP redirects handled?,4,36.964721002732404,10
+Requests,hybrid,How are HTTP redirects handled?,5,35.12766999847372,10
+Requests,hybrid,How is an HTTP response decoded?,1,34.922009999718284,10
+Requests,hybrid,How is an HTTP response decoded?,2,64.55247299891198,10
+Requests,hybrid,How is an HTTP response decoded?,3,35.30507300092722,10
+Requests,hybrid,How is an HTTP response decoded?,4,34.78696500314982,10
+Requests,hybrid,How is an HTTP response decoded?,5,50.66982499920414,10
+Flask,lexical,How are URL routes registered?,1,1.2688720016740263,10
+Flask,lexical,How are URL routes registered?,2,0.8450810018985067,10
+Flask,lexical,How are URL routes registered?,3,0.7981009985087439,10
+Flask,lexical,How are URL routes registered?,4,0.7875970004533883,10
+Flask,lexical,How are URL routes registered?,5,0.7752780002192594,10
+Flask,lexical,How does Flask handle incoming requests?,1,4.624352000973886,10
+Flask,lexical,How does Flask handle incoming requests?,2,4.775835001055384,10
+Flask,lexical,How does Flask handle incoming requests?,3,4.729827000119258,10
+Flask,lexical,How does Flask handle incoming requests?,4,4.418491000251379,10
+Flask,lexical,How does Flask handle incoming requests?,5,4.31075600135955,10
+Flask,lexical,How are templates rendered?,1,0.6618990009883419,10
+Flask,lexical,How are templates rendered?,2,0.4593350022332743,10
+Flask,lexical,How are templates rendered?,3,0.3934209998988081,10
+Flask,lexical,How are templates rendered?,4,0.4144970007473603,10
+Flask,lexical,How are templates rendered?,5,0.43586000174400397,10
+Flask,lexical,How does session management work?,1,0.9891150002658833,10
+Flask,lexical,How does session management work?,2,0.6996330012043472,10
+Flask,lexical,How does session management work?,3,0.7762530003674328,10
+Flask,lexical,How does session management work?,4,0.7787050017213915,10
+Flask,lexical,How does session management work?,5,0.818952001282014,10
+Flask,lexical,How are HTTP errors handled?,1,0.7397109984594863,10
+Flask,lexical,How are HTTP errors handled?,2,0.5941130002611317,10
+Flask,lexical,How are HTTP errors handled?,3,0.5905149992031511,10
+Flask,lexical,How are HTTP errors handled?,4,0.5951029997959267,10
+Flask,lexical,How are HTTP errors handled?,5,0.8103660002234392,10
+Flask,semantic,How are URL routes registered?,1,52.98198099990259,10
+Flask,semantic,How are URL routes registered?,2,50.94584199832752,10
+Flask,semantic,How are URL routes registered?,3,48.99652699896251,10
+Flask,semantic,How are URL routes registered?,4,58.824798001296585,10
+Flask,semantic,How are URL routes registered?,5,54.735154000809416,10
+Flask,semantic,How does Flask handle incoming requests?,1,49.32145199927618,10
+Flask,semantic,How does Flask handle incoming requests?,2,49.087256000348134,10
+Flask,semantic,How does Flask handle incoming requests?,3,49.29341599927284,10
+Flask,semantic,How does Flask handle incoming requests?,4,55.00272100107395,10
+Flask,semantic,How does Flask handle incoming requests?,5,50.22810000082245,10
+Flask,semantic,How are templates rendered?,1,47.91756999838981,10
+Flask,semantic,How are templates rendered?,2,46.99776100096642,10
+Flask,semantic,How are templates rendered?,3,47.008115998323774,10
+Flask,semantic,How are templates rendered?,4,46.64802900151699,10
+Flask,semantic,How are templates rendered?,5,46.03790399778518,10
+Flask,semantic,How does session management work?,1,47.28085099850432,10
+Flask,semantic,How does session management work?,2,47.007567998662125,10
+Flask,semantic,How does session management work?,3,46.53555100230733,10
+Flask,semantic,How does session management work?,4,47.53047899794183,10
+Flask,semantic,How does session management work?,5,47.3501690030389,10
+Flask,semantic,How are HTTP errors handled?,1,46.758216001762776,10
+Flask,semantic,How are HTTP errors handled?,2,49.55415400036145,10
+Flask,semantic,How are HTTP errors handled?,3,83.73052900060429,10
+Flask,semantic,How are HTTP errors handled?,4,47.321022997493856,10
+Flask,semantic,How are HTTP errors handled?,5,48.823032000655076,10
+Flask,hybrid,How are URL routes registered?,1,49.94711299877963,10
+Flask,hybrid,How are URL routes registered?,2,49.272956002823776,10
+Flask,hybrid,How are URL routes registered?,3,49.317742999846814,10
+Flask,hybrid,How are URL routes registered?,4,53.90781300229719,10
+Flask,hybrid,How are URL routes registered?,5,57.79780300144921,10
+Flask,hybrid,How does Flask handle incoming requests?,1,54.690502998710144,10
+Flask,hybrid,How does Flask handle incoming requests?,2,54.70936599886045,10
+Flask,hybrid,How does Flask handle incoming requests?,3,55.244569997739745,10
+Flask,hybrid,How does Flask handle incoming requests?,4,54.89715099975001,10
+Flask,hybrid,How does Flask handle incoming requests?,5,54.02507400140166,10
+Flask,hybrid,How are templates rendered?,1,47.94484399826615,10
+Flask,hybrid,How are templates rendered?,2,48.20135399859282,10
+Flask,hybrid,How are templates rendered?,3,48.34744999971008,10
+Flask,hybrid,How are templates rendered?,4,48.61430399978417,10
+Flask,hybrid,How are templates rendered?,5,47.986872003093595,10
+Flask,hybrid,How does session management work?,1,49.169218000315595,10
+Flask,hybrid,How does session management work?,2,49.16412099919398,10
+Flask,hybrid,How does session management work?,3,86.03356900130166,10
+Flask,hybrid,How does session management work?,4,54.588470000453526,10
+Flask,hybrid,How does session management work?,5,51.3541680011258,10
+Flask,hybrid,How are HTTP errors handled?,1,49.57603900038521,10
+Flask,hybrid,How are HTTP errors handled?,2,49.61443999854964,10
+Flask,hybrid,How are HTTP errors handled?,3,54.44814799921005,10
+Flask,hybrid,How are HTTP errors handled?,4,49.08232500019949,10
+Flask,hybrid,How are HTTP errors handled?,5,48.621739999362035,10

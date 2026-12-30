@@ -1,0 +1,16 @@
+id,repository,symbol,original_total,improved_total,original_exact,improved_exact,original_supported,improved_supported,original_unsupported,improved_unsupported,original_validity,improved_validity,original_passed,improved_passed
+C01,click,Group.add_command,8,8,5,5,3,3,0,0,100.0,100.0,True,True
+C06,click,Group.resolve_command,16,20,5,14,6,6,5,0,68.75,100.0,False,True
+C11,click,Command._assign_args,12,12,2,2,10,10,0,0,100.0,100.0,True,True
+C15,click,Command._parse_args,15,15,10,10,5,5,0,0,100.0,100.0,True,True
+C24,click,UUIDParameterType.convert,10,11,6,8,3,3,1,0,90.0,100.0,False,True
+H01,httpx,Client.send,19,20,11,15,5,5,3,0,84.21,100.0,False,True
+H06,httpx,BasicAuth._build_auth_header,9,9,7,7,2,2,0,0,100.0,100.0,True,True
+H11,httpx,BaseClient._merge_headers,6,6,4,5,1,1,1,0,83.33,100.0,False,True
+H17,httpx,AsyncClient.send,19,24,7,17,7,7,5,0,73.68,100.0,False,True
+H21,httpx,map_httpcore_exceptions,14,19,7,14,5,5,2,0,85.71,100.0,False,True
+J01,jinja,Template.render,9,10,4,8,2,2,3,0,66.67,100.0,False,True
+J06,jinja,Template.render_async,8,12,2,9,2,3,4,0,50.0,100.0,False,True
+J11,jinja,Parser.parse_if,16,16,10,10,6,6,0,0,100.0,100.0,True,True
+J15,jinja,Environment._load_template,13,13,8,9,4,4,1,0,92.31,100.0,False,True
+J21,jinja,Parser.fail,11,14,7,12,2,2,2,0,81.82,100.0,False,True

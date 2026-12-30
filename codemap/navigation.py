@@ -30,6 +30,11 @@ def package_of(path):
 
 
 def find_symbol(conn, symbol):
+    if isinstance(symbol, int):
+        return conn.execute(
+            "SELECT s.*, f.path FROM symbols s JOIN files f ON f.id=s.file_id WHERE s.id=?",
+            (symbol,)
+        ).fetchone()
     return conn.execute(
         """
         SELECT s.*, f.path
@@ -193,3 +198,111 @@ def get_impact(conn, symbol, depth=2, include_tests=True):
         current = rows
 
     return target_row, levels
+
+
+
+def get_callees(conn, symbol, limit=50):
+    """Find outgoing calls and possible indexed definitions."""
+
+    target = find_symbol(conn, symbol)
+
+    if target is None:
+        return None, []
+
+    edges = conn.execute(
+        """
+        SELECT dst_name, line
+        FROM edges
+        WHERE src_id = ?
+        ORDER BY line, dst_name
+        """,
+        (target["id"],)
+    ).fetchall()
+
+    candidates = conn.execute(
+        """
+        SELECT s.id, s.name, s.qualname, s.kind,
+               s.start_line, s.end_line, f.path
+        FROM symbols s
+        JOIN files f ON f.id = s.file_id
+        """
+    ).fetchall()
+
+    results = []
+
+    for edge in edges[:limit]:
+        dst = edge["dst_name"]
+        matches = []
+
+        for candidate in candidates:
+            if match_call(
+                dst,
+                dict(candidate),
+                target["qualname"],
+                target["path"]
+            ):
+                matches.append(dict(candidate))
+
+        for candidate in matches:
+            candidate["resolution_score"] = rank_callee_candidate(
+                dst, candidate, target
+            )
+
+        matches.sort(
+            key=lambda c: (
+                -c["resolution_score"],
+                c["path"],
+                c["start_line"]
+            )
+        )
+
+        if len(matches) == 1:
+            status = "Probable match"
+        elif len(matches) > 1:
+            status = "Ambiguous"
+        else:
+            status = "Unresolved"
+
+        results.append({
+            "caller": target["qualname"],
+            "call": dst,
+            "call_file": target["path"],
+            "call_line": edge["line"],
+            "status": status,
+            "candidates": matches
+        })
+
+    return target, results
+
+
+
+def rank_callee_candidate(dst, candidate, caller):
+    """Rank possible definitions using static source context."""
+
+    score = 0
+
+    caller_class = caller["qualname"].rsplit(".", 1)[0]
+    candidate_class = candidate["qualname"].rsplit(".", 1)[0]
+
+    if (
+        dst.startswith(("self.", "cls."))
+        and "." in caller["qualname"]
+        and "." in candidate["qualname"]
+        and caller_class == candidate_class
+        and candidate["path"] == caller["path"]
+    ):
+        score += 100
+
+    if dst == candidate["qualname"]:
+        score += 80
+
+    if candidate["path"] == caller["path"]:
+        score += 30
+
+    if package_of(candidate["path"]) == package_of(caller["path"]):
+        score += 10
+
+    if is_test_path(candidate["path"]) and not is_test_path(caller["path"]):
+        score -= 20
+
+    return score

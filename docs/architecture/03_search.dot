@@ -1,0 +1,21 @@
+digraph G {
+ graph [bgcolor="#F8FAFC",pad=0.32,nodesep=0.36,ranksep=0.43,labelloc=t,labeljust=l,fontname="DejaVu Sans Bold",fontcolor="#15304D",fontsize=19,label="CodeMap   /   03     Search and ranking\n"];
+ node [shape=box,style="filled,rounded",fillcolor="#E2EEFE",color="#91B9E6",fontname="DejaVu Sans",fontcolor="#133454",fontsize=13,margin="0.20,0.12"];
+ edge [color="#56708A",arrowsize=0.7,fontname="DejaVu Sans",fontsize=11,fontcolor="#334D65"];
+A [label="Query, mode and result limit\nOptional file path and symbol type" fillcolor="#14375A",fontcolor=white,color="#14375A"];
+B [label="Lexical search\nFTS5 and BM25" ];
+C [label="Semantic search\nFastEmbed and cosine similarity" ];
+D [label="Hybrid search\nWeighted reciprocal rank fusion" ];
+E [label="Ranked symbols\nFile path and start line" fillcolor="#D2F5ED",color="#57B6A1"];
+F [label="Inspect a symbol" ];
+G [label="Explore callers, callees\nand impact" ];
+A -> B [label="lexical or hybrid"];
+A -> C [label="semantic or hybrid"];
+B -> D [label="hybrid"];
+C -> D [label="hybrid"];
+B -> E [label="lexical only"];
+C -> E [label="semantic only"];
+D -> E [label=""];
+E -> F [label=""];
+F -> G [label=""];
+}
