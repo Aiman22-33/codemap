@@ -13,11 +13,25 @@ EXCLUDE_DIRS = {
 
 
 def iter_py_files(root: Path):
-    for p in root.rglob("*.py"):
-        rel = p.relative_to(root)
-        if any(part in EXCLUDE_DIRS for part in rel.parts[:-1]):
-            continue
-        yield p
+    from .limits import eligible_files
+    yield from eligible_files(root, EXCLUDE_DIRS)
+
+
+def store_imports(conn, file_id, tree):
+    """Record static import statements, including conditional and local imports."""
+    rows = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                if isinstance(node, ast.Import):
+                    module = alias.name
+                    binding = alias.asname or module.split(".")[0]
+                else:
+                    prefix = "." * node.level + (node.module or "")
+                    module = prefix + ("" if prefix.endswith(".") else ".") + alias.name
+                    binding = alias.asname or alias.name
+                rows.append((file_id, node.lineno, module, binding))
+    conn.executemany("INSERT INTO module_imports VALUES (?,?,?,?)", rows)
 
 
 def call_name(node):
@@ -156,6 +170,7 @@ def _build_index(root, db_path=".codemap.db", embed=True):
         rel = str(p.relative_to(root)).replace("\\", "/")
         cur = conn.execute("INSERT INTO files(path, loc) VALUES (?, ?)", (rel, len(lines)))
         fid = cur.lastrowid
+        store_imports(conn, fid, tree)
         n_files += 1
 
         for rec in ex.records:

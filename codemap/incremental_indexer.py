@@ -38,7 +38,7 @@ from .revision_tracker import (
     load_repository_revision
 )
 
-INDEX_FORMAT_VERSION = "2"
+INDEX_FORMAT_VERSION = "3"
 
 
 def check_compatible_index(target, root, embed):
@@ -67,6 +67,7 @@ def check_compatible_index(target, root, embed):
             "files",
             "symbols",
             "edges",
+            "module_imports",
             "symbols_fts",
             "file_metadata",
             "index_metadata"

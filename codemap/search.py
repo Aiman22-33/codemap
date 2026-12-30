@@ -50,10 +50,13 @@ def _row_to_result(r, score=0.0):
     }
 
 
-def _filter_conditions(path_filter=None, kind_filter=None):
+def _filter_conditions(path_filter=None, kind_filter=None, package_filter=None):
     conditions = []
     params = []
 
+    if package_filter:
+        conditions.append("instr(f.path, ?) = 1")
+        params.append(package_filter.rstrip("/") + "/")
     if path_filter:
         conditions.append("f.path LIKE ?")
         params.append("%" + path_filter + "%")
@@ -66,7 +69,7 @@ def _filter_conditions(path_filter=None, kind_filter=None):
 
 
 def lexical_search(conn, query, limit=10,
-                   path_filter=None, kind_filter=None):
+                   path_filter=None, kind_filter=None, package_filter=None):
 
     fq = fts_query(query)
 
@@ -74,7 +77,7 @@ def lexical_search(conn, query, limit=10,
         return []
 
     conditions, params = _filter_conditions(
-        path_filter, kind_filter
+        path_filter, kind_filter, package_filter
     )
 
     conditions.insert(0, "symbols_fts MATCH ?")
@@ -101,10 +104,10 @@ def lexical_search(conn, query, limit=10,
 
 
 def semantic_search(conn, query, limit=10,
-                    path_filter=None, kind_filter=None):
+                    path_filter=None, kind_filter=None, package_filter=None):
 
     conditions, params = _filter_conditions(
-        path_filter, kind_filter
+        path_filter, kind_filter, package_filter
     )
 
     conditions.insert(0, "s.embedding IS NOT NULL")
@@ -145,14 +148,14 @@ def semantic_search(conn, query, limit=10,
 
 def hybrid_search(conn, query, limit=10, k=60,
                   lex_weight=1.0, sem_weight=1.0,
-                  path_filter=None, kind_filter=None):
+                  path_filter=None, kind_filter=None, package_filter=None):
 
     lex = lexical_search(
-        conn, query, limit * 3, path_filter, kind_filter
+        conn, query, limit * 3, path_filter, kind_filter, package_filter
     )
 
     sem = semantic_search(
-        conn, query, limit * 3, path_filter, kind_filter
+        conn, query, limit * 3, path_filter, kind_filter, package_filter
     )
 
     scores = {}
@@ -190,16 +193,16 @@ def hybrid_search(conn, query, limit=10, k=60,
 
 def search(conn, query, mode="hybrid", limit=10,
            lex_weight=1.0, sem_weight=1.0,
-           path_filter=None, kind_filter=None):
+           path_filter=None, kind_filter=None, package_filter=None):
 
     if mode == "lexical":
         return lexical_search(
-            conn, query, limit, path_filter, kind_filter
+            conn, query, limit, path_filter, kind_filter, package_filter
         )
 
     if mode == "semantic":
         return semantic_search(
-            conn, query, limit, path_filter, kind_filter
+            conn, query, limit, path_filter, kind_filter, package_filter
         )
 
     if mode == "hybrid":
@@ -208,7 +211,7 @@ def search(conn, query, mode="hybrid", limit=10,
             lex_weight=lex_weight,
             sem_weight=sem_weight,
             path_filter=path_filter,
-            kind_filter=kind_filter
+            kind_filter=kind_filter, package_filter=package_filter
         )
 
     raise ValueError(f"Unknown search mode: {mode}")

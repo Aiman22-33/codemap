@@ -30,6 +30,11 @@ def package_of(path):
 
 
 def find_symbol(conn, symbol):
+    if isinstance(symbol, int):
+        return conn.execute(
+            "SELECT s.*, f.path FROM symbols s JOIN files f ON f.id=s.file_id WHERE s.id=?",
+            (symbol,)
+        ).fetchone()
     return conn.execute(
         """
         SELECT s.*, f.path

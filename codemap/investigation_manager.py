@@ -47,7 +47,7 @@ class InvestigationManager:
         search_mode="hybrid",
         symbol="",
         notes="",
-        source_references=None
+        source_references=None, snapshot_hash=None
     ):
 
         if not title.strip():
@@ -90,11 +90,11 @@ class InvestigationManager:
                         search_mode,
                         symbol,
                         notes,
-                        source_references,
+                        source_references, snapshot_hash,
                         created_at,
                         updated_at
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         investigation_id,
@@ -109,7 +109,7 @@ class InvestigationManager:
                             source_references,
                             ensure_ascii=False
                         ),
-                        timestamp,
+                        snapshot_hash, timestamp,
                         timestamp
                     )
                 )

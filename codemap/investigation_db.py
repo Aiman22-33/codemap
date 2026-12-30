@@ -21,6 +21,13 @@ CREATE TABLE IF NOT EXISTS investigations (
     updated_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS match_ratings (
+    repository TEXT, revision TEXT, query TEXT, mode TEXT,
+    path TEXT, qualname TEXT, start_line INTEGER,
+    rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+    PRIMARY KEY(repository, revision, query, mode, path, qualname, start_line)
+);
+
 CREATE TABLE IF NOT EXISTS feedback (
     id TEXT PRIMARY KEY,
     investigation_id TEXT NOT NULL,
@@ -66,6 +73,8 @@ def connect_investigations(db_path=DEFAULT_DB):
         conn.execute("PRAGMA journal_mode = WAL")
         conn.executescript(SCHEMA)
 
+        if "snapshot_hash" not in {r[1] for r in conn.execute("PRAGMA table_info(investigations)")}:
+            conn.execute("ALTER TABLE investigations ADD COLUMN snapshot_hash TEXT")
         return conn
 
     except Exception:

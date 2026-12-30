@@ -31,6 +31,12 @@ CREATE TABLE IF NOT EXISTS edges (
     line INTEGER
 );
 
+CREATE TABLE IF NOT EXISTS module_imports (
+    file_id INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE,
+    line INTEGER NOT NULL, module TEXT NOT NULL, binding TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS imports_by_file ON module_imports(file_id);
+
 CREATE VIRTUAL TABLE IF NOT EXISTS symbols_fts USING fts5(
     name, qualname, docstring, source,
     tokenize = 'unicode61 tokenchars ''_'''

@@ -4,7 +4,7 @@ import hashlib
 
 from pathlib import Path
 
-from .indexer import Extractor
+from .indexer import Extractor, store_imports
 
 from .metadata_store import (
     save_file_metadata,
@@ -135,6 +135,7 @@ def insert_indexed_file(
     )
 
     file_id = cursor.lastrowid
+    store_imports(conn, file_id, tree)
 
     pending_embeddings = []
 

@@ -18,7 +18,7 @@ def render_investigations(
     search_mode,
     symbol,
     db_path,
-    workspace_path
+    workspace_path, revision=None
 ):
 
     storage_path = (
@@ -119,7 +119,7 @@ def render_investigations(
                 search_mode=search_mode,
                 symbol=symbol,
                 notes=notes,
-                source_references=references
+                source_references=references, snapshot_hash=revision
             )
 
             st.session_state["investigation_message"] = (
@@ -213,6 +213,13 @@ def render_investigations(
     st.text(record["notes"] or "No notes.")
 
     st.markdown("**Saved source references**")
+
+    if not record.get("snapshot_hash") or not revision or record["repository_id"] != repository_id:
+        st.caption("Revision unverified for this selection.")
+    elif record["snapshot_hash"] != revision:
+        st.warning("Indexed Python content has changed since this investigation was saved.")
+    else:
+        st.caption("Saved fingerprint matches the active index. Check live source freshness separately.")
 
     if record["source_references"]:
 

@@ -143,7 +143,7 @@ not a comprehensive AI evaluation.
 
 ## Current status
 
-Phases 4 and 5 were published on feature/ui-development. Phase 6 technical evaluation is complete locally. The consolidated results are in [Phase 6 evaluation](docs/evaluation/README.md). Publication of Phase 6, independent usability evaluation and final submission remain open.
+Phase 6 was published at [88c742e](https://github.com/Aiman22-33/codemap/commit/88c742e) on feature/ui-development. See the [evaluation](docs/evaluation/README.md) and Phase 7 working-tree checks below.
 
 ## 2026-12-29 — Phase 4: Saved Investigations and Feedback
 
@@ -495,4 +495,32 @@ Phase 5 published at a6cc29f.
 
 ### Remaining work
 
-Review the staged files, publish Phase 6 and prepare the final academic submission. Further evaluation should cover independent relevance judgments, browser usability and class-aware caller matching.
+Prepare the final academic submission. Further evaluation should cover independent relevance judgments, browser usability and class-aware caller matching.
+
+## 2026-12-30 — Phase 7 integration and demonstration
+
+Joseph Sudheer Kongara applied the Phase 7 update in Colab and ran the regression and Streamlit checks. This entry records observed work. Additional contributions and issue links still need team confirmation.
+
+### Changes and recovery
+
+- Added folder-scoped search, 12-line previews, persistent results, match ratings and JSON export. Imported static relationships now accompany the guided trace. The managed index format advanced to 3.
+- Added source-size and count limits, configurable exclusions and a saved Python fingerprint for investigations. See the [feature guide](docs/phase7_features.md).
+- Two initial regression failures came from a missing FastEmbed installation. Restoring requirements resolved them. The full Colab run passed 298 tests and seven subtests in 39.00 seconds.
+- The Streamlit health endpoint returned 200 while the browser connection failed. Logs showed a disallowed WebSocket origin. Setting the browser server address to the current Colab proxy hostname restored the embedded app on port 8502.
+
+### Manual demonstration evidence
+
+| Check | Observed outcome |
+|---|---|
+| Initial import | Four files, five symbols, five call edges and five embeddings in 1.645 seconds |
+| Hybrid checkout question | checkout ranked first at shop/orders.py lines 8–11. A synthetic 5/5 rating was saved and the result remained visible. |
+| Package filter | The payments folder returned only process_payment and validate_payment. |
+| Trace | Followed checkout into payments/gateway.py. The two-step explanation identified validate_payment and left the built-in sum unresolved. The import appeared at shop/orders.py line 2. |
+| Incremental refresh | Editing one return string without changing line count reindexed one file and generated two embeddings in 0.312 seconds. Three files were reused. |
+| Saved investigation | The original fingerprint matched before the edit. After refresh, CodeMap warned that indexed content changed and retained payments/gateway.py lines 6–10. |
+
+These observations cover a disposable demonstration repository. A repository-wide change warning does not identify which reference changed. The timings are single observations. The Phase 6 evaluation remains a separate historical measurement.
+
+### Remaining work
+
+Verify the final staged files, remote tags, team attribution and release evidence. Record any further live failure-recovery and removal checks separately. Independent usability testing and independent relevance review remain outstanding. See the [changelog](CHANGELOG.md) for proposed milestones.

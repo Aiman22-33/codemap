@@ -1,0 +1,24 @@
+digraph G {
+ graph [bgcolor="#F8FAFC",pad=0.32,nodesep=0.36,ranksep=0.43,labelloc=t,labeljust=l,fontname="DejaVu Sans Bold",fontcolor="#15304D",fontsize=19,label="CodeMap   /   04     Source-grounded explanations\n"];
+ node [shape=box,style="filled,rounded",fillcolor="#E2EEFE",color="#91B9E6",fontname="DejaVu Sans",fontcolor="#133454",fontsize=13,margin="0.20,0.12"];
+ edge [color="#56708A",arrowsize=0.7,fontname="DejaVu Sans",fontsize=11,fontcolor="#334D65"];
+A [label="Selected symbol" fillcolor="#14375A",fontcolor=white,color="#14375A"];
+B [label="Local evidence\nSource, documentation and call sites" ];
+C [label="Local explanation" fillcolor="#D2F5ED",color="#57B6A1"];
+D [label="Permission and evidence checks" ];
+E [label="Build prompt and allowed references\nScreen outgoing text" ];
+F [label="Google Gemini API\nSelected evidence leaves the app" fillcolor="#FFF0D5",color="#DEAB4A"];
+G [label="Parse grouped references\nCheck paths and line ranges" ];
+H [label="AI response and citation status\nReview alongside source" fillcolor="#D2F5ED",color="#57B6A1"];
+I [label="Use local evidence" fillcolor="#FFF0D5",color="#DEAB4A"];
+A -> B [label=""];
+B -> C [label="local mode"];
+B -> D [label="optional AI"];
+D -> E [label="allowed"];
+D -> I [label="blocked"];
+E -> F [label="passed"];
+E -> I [label="blocked"];
+F -> G [label="response"];
+F -> I [label="unavailable"];
+G -> H [label=""];
+}

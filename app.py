@@ -10,7 +10,7 @@ from codemap.repository_health_ui import (
     render_reference_freshness
 )
 from codemap.repository_manager import RepositoryManager
-from codemap.search import search
+from codemap.explorer_ui import render_search
 from codemap.explanation import explain_symbol
 from codemap.investigation_ui import render_investigations
 from codemap.visualization import build_dependency_graph
@@ -267,60 +267,10 @@ with col4:
     )
 
 
-if st.button("Search"):
-
-    if not query.strip():
-        st.warning("Please enter a search query.")
-
-    else:
-        try:
-            with closing(connect(db_path)) as conn:
-
-                results = search(
-                    conn,
-                    query,
-                    mode=mode,
-                    limit=limit,
-                    path_filter=path_filter or None,
-                    kind_filter=(
-                        None if kind_filter == "All"
-                        else kind_filter
-                    )
-                )
-
-            if results:
-                st.success(f"Found {len(results)} results")
-
-                for i, result in enumerate(results, 1):
-
-                    with st.expander(
-                        f"{i}. {result['qualname']} — "
-                        f"{result['path']}:{result['start_line']}"
-                    ):
-
-                        st.write("**Type:**", result["kind"])
-                        st.write("**Signature:**", result["signature"])
-
-                        st.write(
-                            "**Description:**",
-                            result["docstring"] or "No docstring"
-                        )
-
-                        st.write(
-                            "**Score:**",
-                            round(result["score"], 4)
-                        )
-
-                        st.caption(
-                            f"Source: {result['path']}:"
-                            f"{result['start_line']}"
-                        )
-
-            else:
-                st.warning("No matching symbols found.")
-
-        except Exception as e:
-            st.error(f"Search failed: {e}")
+try:
+    render_search(selected_repo, query, mode, limit, path_filter, kind_filter)
+except Exception as e:
+    st.error(f"Search failed: {e}")
 
 
 # ==========================================
@@ -1182,6 +1132,7 @@ with tab6:
         search_mode=mode,
         symbol=symbol,
         db_path=db_path,
+        revision=(selected_repo.get("revision") or {}).get("content_fingerprint"),
         workspace_path=(
             Path(__file__).resolve().parent
             / ".codemap_workspace"
